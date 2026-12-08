@@ -91,3 +91,91 @@ export type AuthErrorCode =
   | 'forbidden_role'
   | 'unauthenticated'
   | 'too_many_requests';
+
+// --- Merchant onboarding and KYC (Phase 3) ---
+
+export type KycDocType = 'business_cert' | 'kra_pin' | 'national_id' | 'auth_letter' | 'entity_id';
+export type KycDocumentStatus = 'pending' | 'approved' | 'rejected';
+
+/** KycDocumentResource. `url` is signed and expires at `url_expires_at` (refetch to renew). */
+export interface KycDocument {
+  id: number;
+  doc_type: KycDocType;
+  original_name: string;
+  mime: string;
+  size: number;
+  status: KycDocumentStatus;
+  verification_note: string | null;
+  reject_reason: string | null;
+  reviewed_at: string | null;
+  uploaded_at: string | null;
+  url: string;
+  url_expires_at: string;
+}
+
+/** Onboarding checklist: one item per required document type. */
+export interface KycChecklist {
+  items: { doc_type: KycDocType; document: KycDocument | null }[];
+  required_count: number;
+  uploaded_count: number;
+  approved_count: number;
+  /** Documents and details can change (draft or rejected). */
+  editable: boolean;
+  /** Enables the "Submit for review" button. */
+  can_submit: boolean;
+}
+
+/** GET/PATCH /merchant, POST /merchant/kyc/submit */
+export interface MerchantProfileResponse {
+  merchant: Merchant;
+  checklist: KycChecklist;
+}
+
+/** GET /merchant/kyc/requirements */
+export interface KycRequirementsResponse {
+  merchant_type: MerchantType;
+  documents: KycDocType[];
+  accepted_mime_types: string[];
+  max_upload_kb: number;
+}
+
+/** POST /merchant/kyc/documents (201), POST /admin/kyc/documents/{id}/decision */
+export interface KycDocumentResponse {
+  document: KycDocument;
+}
+
+/** GET /admin/merchants/{id} and the approve/reject/suspend responses */
+export interface AdminMerchantDetail extends MerchantProfileResponse {
+  owner: User;
+  reviewed_at: string | null;
+}
+
+/** One row of GET /admin/kyc/queue */
+export interface KycQueueItem extends Merchant {
+  owner: { name: string; email: string };
+  documents_count: number;
+  submitted_at: string | null;
+}
+
+export interface PageMeta {
+  current_page: number;
+  per_page: number;
+  total: number;
+  last_page: number;
+}
+
+export interface Paginated<T> {
+  data: T[];
+  meta: PageMeta;
+}
+
+/** KYC error codes the UI may branch on. */
+export type KycErrorCode =
+  | 'merchant_not_editable'
+  | 'merchant_not_under_review'
+  | 'merchant_not_active'
+  | 'kyc_incomplete'
+  | 'kyc_documents_not_approved'
+  | 'document_locked'
+  | 'invalid_transition'
+  | 'invalid_signature';

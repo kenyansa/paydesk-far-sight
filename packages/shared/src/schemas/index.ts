@@ -69,3 +69,39 @@ export type OtpInput = z.infer<typeof otpSchema>;
 
 /** PATCH /me/locale */
 export const localeSchema = z.object({ locale: z.enum(['en', 'sw']) });
+
+// --- Merchant onboarding and KYC (Phase 3) ---
+
+/** PATCH /merchant (partial). Send only the fields of the merchant's own type. */
+export const updateMerchantSchema = z
+  .object({
+    business_name: z.string().trim().min(1).max(255),
+    registration_no: z.string().trim().min(1).max(50),
+    kra_pin: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(KRA_PIN_REGEX, 'Use the KRA PIN format, e.g. P051234567X.'),
+    entity_code: z.string().trim().min(1).max(50),
+    department: z.string().trim().min(1).max(255),
+  })
+  .partial();
+export type UpdateMerchantInput = z.infer<typeof updateMerchantSchema>;
+
+/** Client-side pre-check for a KYC upload; the server re-checks the content. */
+export const KYC_MIME_TYPES = ['application/pdf', 'image/jpeg', 'image/png'] as const;
+export const KYC_MAX_UPLOAD_KB = 5120;
+
+/** POST /admin/kyc/documents/{id}/decision: a reason is required to reject. */
+export const documentDecisionSchema = z
+  .object({
+    decision: z.enum(['approved', 'rejected']),
+    reason: z.string().trim().max(1000).optional(),
+  })
+  .refine((v) => v.decision === 'approved' || (v.reason?.length ?? 0) > 0, {
+    message: 'Give a reason for rejecting.',
+    path: ['reason'],
+  });
+
+/** POST /admin/merchants/{id}/reject and /suspend */
+export const reasonSchema = z.object({ reason: z.string().trim().min(1).max(1000) });
