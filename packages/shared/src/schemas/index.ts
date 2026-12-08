@@ -105,3 +105,33 @@ export const documentDecisionSchema = z
 
 /** POST /admin/merchants/{id}/reject and /suspend */
 export const reasonSchema = z.object({ reason: z.string().trim().min(1).max(1000) });
+
+// --- Payments (Phase 4) ---
+
+/** Daraja's STK Push ceiling (CreatePaymentRequest::MAX_AMOUNT). */
+export const MAX_PAYMENT_AMOUNT = 250_000;
+
+/** Whole KES only: no decimals, ever. */
+export const amountSchema = z.coerce
+  .number()
+  .int('Whole shillings only.')
+  .min(1)
+  .max(MAX_PAYMENT_AMOUNT);
+
+/** POST /payments (send with an Idempotency-Key header, e.g. crypto.randomUUID()). */
+export const createPaymentSchema = z.object({
+  amount: amountSchema,
+  payer_phone: phoneSchema,
+  reference: z.string().trim().min(1).max(64),
+  description: z.string().trim().max(255).optional(),
+});
+export type CreatePaymentInput = z.infer<typeof createPaymentSchema>;
+
+/** POST /pay (payer app; the phone comes from the account). */
+export const payMerchantSchema = z.object({
+  merchant_id: z.number().int().positive(),
+  amount: amountSchema,
+  reference: z.string().trim().max(64).optional(),
+  description: z.string().trim().max(255).optional(),
+});
+export type PayMerchantInput = z.infer<typeof payMerchantSchema>;

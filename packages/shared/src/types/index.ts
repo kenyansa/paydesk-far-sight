@@ -179,3 +179,78 @@ export type KycErrorCode =
   | 'document_locked'
   | 'invalid_transition'
   | 'invalid_signature';
+
+// --- Payments (Phase 4) ---
+
+export type PaymentStatus =
+  'initiated' | 'pending' | 'success' | 'failed' | 'cancelled' | 'timeout' | 'reversed';
+export type PaymentEventSource = 'api' | 'callback' | 'sweeper' | 'admin';
+
+/** One step of a payment's timeline. */
+export interface PaymentEvent {
+  id: number;
+  from_status: PaymentStatus | null;
+  to_status: PaymentStatus;
+  source: PaymentEventSource;
+  payload: Record<string, unknown> | null;
+  created_at: string;
+}
+
+/** PaymentResource. `amount` is whole KES (integer). */
+export interface Payment {
+  id: number;
+  merchant_id: number;
+  /** Present on admin and payer endpoints. */
+  merchant?: { id: number; business_name: string };
+  reference: string;
+  description: string | null;
+  amount: number;
+  payer_phone: string;
+  channel: 'mpesa' | 'card';
+  status: PaymentStatus;
+  /** Stop polling once true. */
+  is_terminal: boolean;
+  checkout_request_id: string | null;
+  mpesa_receipt: string | null;
+  result_code: number | null;
+  failure_reason: string | null;
+  paid_at: string | null;
+  /** When the STK prompt expires (countdown in the UI). */
+  expires_at: string | null;
+  created_at: string;
+  updated_at: string;
+  /** Present on detail endpoints. */
+  events?: PaymentEvent[];
+}
+
+/** POST /payments, POST /payments/{id}/retry, POST /pay (202), GET /payments/{id}, GET /pay/{id} */
+export interface PaymentResponse {
+  data: Payment;
+}
+
+/** GET /payments, /admin/payments, /pay/history filters */
+export interface PaymentFilters {
+  status?: PaymentStatus;
+  from?: string; // YYYY-MM-DD
+  to?: string; // YYYY-MM-DD
+  q?: string;
+  merchant_id?: number; // admin only
+  page?: number;
+  per_page?: number;
+}
+
+/** GET /public/merchants */
+export interface PublicMerchant {
+  id: number;
+  business_name: string;
+  type: MerchantType;
+}
+
+/** Payment error codes the UI may branch on. */
+export type PaymentErrorCode =
+  | 'merchant_not_active'
+  | 'idempotency_key_required'
+  | 'idempotency_key_invalid'
+  | 'idempotency_conflict'
+  | 'payment_not_retryable'
+  | 'invalid_transition';
