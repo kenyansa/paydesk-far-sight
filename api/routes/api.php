@@ -8,6 +8,7 @@ use App\Modules\Kyc\Http\Controllers\KycController;
 use App\Modules\Kyc\Http\Controllers\KycFileController;
 use App\Modules\Merchants\Http\Controllers\MerchantController;
 use App\Modules\Payments\Http\Controllers\AdminPaymentController;
+use App\Modules\Payments\Http\Controllers\DashboardController;
 use App\Modules\Payments\Http\Controllers\MpesaCallbackController;
 use App\Modules\Payments\Http\Controllers\PayerController;
 use App\Modules\Payments\Http\Controllers\PaymentController;
@@ -77,6 +78,10 @@ Route::middleware(['auth:sanctum', 'role:merchant', 'merchant.active'])->prefix(
         Route::get('/{payment}', 'show')->whereNumber('payment')->name('show');
         Route::post('/{payment}/retry', 'retry')->whereNumber('payment')->middleware(['throttle:payments', 'idempotent'])->name('retry');
     });
+
+Route::get('/dashboard/summary', DashboardController::class)
+    ->middleware(['auth:sanctum', 'role:merchant', 'merchant.active'])
+    ->name('dashboard.summary');
 
 Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin/payments')->name('admin.payments.')
     ->controller(AdminPaymentController::class)->group(function () {
