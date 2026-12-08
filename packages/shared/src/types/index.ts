@@ -280,3 +280,109 @@ export interface DashboardSummary {
 export interface DashboardSummaryResponse {
   data: DashboardSummary;
 }
+
+// --- Ledger, reconciliation, audit log (Phase 6) ---
+
+export type LedgerEntryType = 'credit' | 'reversal';
+
+export interface LedgerEntry {
+  id: number;
+  type: LedgerEntryType;
+  /** Signed whole KES: positive credit, negative reversal. */
+  amount: number;
+  balance_after: number;
+  payment: { id: number; reference: string; mpesa_receipt: string | null; payer_phone: string };
+  created_at: string;
+}
+
+export interface LedgerResponse extends Paginated<LedgerEntry> {
+  summary: {
+    currency: 'KES';
+    balance: number;
+    credits: CollectedTotal;
+    reversals: CollectedTotal;
+  };
+}
+
+export type MismatchType =
+  | 'callback_success_payment_not_success'
+  | 'payment_success_no_callback'
+  | 'amount_mismatch'
+  | 'duplicate_receipt'
+  | 'stuck_pending';
+
+export type ReconciliationRunStatus = 'running' | 'completed' | 'failed';
+
+export interface ReconciliationRun {
+  id: number;
+  from_date: string;
+  to_date: string;
+  status: ReconciliationRunStatus;
+  total_checked: number;
+  total_mismatches: number;
+  /** Payments checked that no mismatch points at. */
+  matched: number;
+  open_count: number;
+  /** null for the nightly scheduled run. */
+  run_by: { id: number; name: string } | null;
+  created_at: string;
+}
+
+export interface ReconciliationItem {
+  id: number;
+  run_id: number;
+  type: MismatchType;
+  /** Type-specific facts: receipt, expected/actual, payment_status, settled_by, … */
+  details: Record<string, unknown>;
+  payment: {
+    id: number;
+    reference: string;
+    amount: number;
+    status: PaymentStatus;
+    payer_phone: string;
+    mpesa_receipt: string | null;
+    merchant: { id: number; business_name: string } | null;
+  } | null;
+  callback_id: number | null;
+  resolved_at: string | null;
+  resolved_by: { id: number; name: string } | null;
+  resolution_note: string | null;
+  created_at: string;
+}
+
+export interface ReconciliationRunDetail extends ReconciliationRun {
+  by_type: Partial<Record<MismatchType, number>>;
+  items: ReconciliationItem[];
+}
+
+export type AuditEntityType =
+  'user' | 'merchant' | 'kyc_document' | 'payment' | 'reconciliation_run' | 'reconciliation_item';
+
+export interface AuditLogEntry {
+  id: number;
+  action: string;
+  actor: { id: number; name: string; email: string; role: UserRole } | null;
+  entity_type: AuditEntityType | string | null;
+  entity_id: number | null;
+  before: Record<string, unknown> | null;
+  after: Record<string, unknown> | null;
+  ip: string | null;
+  user_agent: string | null;
+  created_at: string;
+}
+
+export interface AuditLogResponse extends Paginated<AuditLogEntry> {
+  /** Every action name recorded so far, for the filter. */
+  actions: string[];
+}
+
+export interface AuditLogFilters {
+  action?: string;
+  actor_id?: number;
+  entity_type?: AuditEntityType;
+  entity_id?: number;
+  from?: string;
+  to?: string;
+  page?: number;
+  per_page?: number;
+}

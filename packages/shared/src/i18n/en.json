@@ -32,7 +32,9 @@
     "results_other": "{{count}} results",
     "showTable": "Show as table",
     "showChart": "Show as chart",
-    "notAvailable": "—"
+    "notAvailable": "—",
+    "reasonRequired": "Please write a short explanation.",
+    "reasonTooLong": "Keep it under 1,000 characters."
   },
   "errors": {
     "title": "Something went wrong",
@@ -56,7 +58,10 @@
     "mainNavigation": "Main navigation",
     "userMenu": "User menu",
     "signOut": "Sign out",
-    "language": "Language"
+    "language": "Language",
+    "ledger": "Ledger",
+    "reconciliation": "Reconciliation",
+    "auditLog": "Audit log"
   },
   "roles": {
     "merchant": "Merchant",
@@ -159,6 +164,11 @@
       "pending": "Pending review",
       "approved": "Approved",
       "rejected": "Rejected"
+    },
+    "reconciliation": {
+      "running": "Running",
+      "completed": "Completed",
+      "failed": "Failed"
     }
   },
   "kyc": {
@@ -281,6 +291,16 @@
       "callback": "M-Pesa callback",
       "sweeper": "Status check",
       "admin": "Administrator"
+    },
+    "export": "Export CSV",
+    "exporting": "Exporting…",
+    "exported": "CSV downloaded.",
+    "reverse": {
+      "action": "Reverse payment",
+      "title": "Reverse {{reference}}",
+      "body": "The payment is marked reversed and KES {{amount}} is deducted from the merchant's balance. The merchant is emailed the reason. This cannot be undone.",
+      "confirm": "Reverse payment",
+      "done": "Payment reversed and merchant notified."
     }
   },
   "admin": {
@@ -338,5 +358,116 @@
   "languages": {
     "en": "English",
     "sw": "Kiswahili"
+  },
+  "ledger": {
+    "title": "Ledger",
+    "subtitle": "Every credit and reversal on your account. Bank settlement is shown as a balance only.",
+    "balance": "Balance",
+    "balanceHint": "Available for settlement",
+    "credits": "Credits",
+    "reversals": "Reversals",
+    "count_one": "{{count}} entry",
+    "count_other": "{{count}} entries",
+    "table": {
+      "date": "Date",
+      "type": "Type",
+      "reference": "Payment",
+      "receipt": "Receipt",
+      "amount": "Amount",
+      "balance": "Balance after"
+    },
+    "type": {
+      "credit": "Credit",
+      "reversal": "Reversal"
+    },
+    "empty": "No ledger entries yet. Successful payments appear here."
+  },
+  "reconciliation": {
+    "title": "Reconciliation",
+    "subtitle": "Compare payments and the ledger with M-Pesa callbacks. A run only reports; it never changes payments.",
+    "runTitle": "New run",
+    "from": "From",
+    "to": "To",
+    "run": "Run reconciliation",
+    "running": "Running…",
+    "runDone": "Reconciliation finished: {{count}} mismatches.",
+    "history": "Previous runs",
+    "nightly": "Nightly run",
+    "range": "{{from}} to {{to}}",
+    "checked": "Payments checked",
+    "matched": "Matched",
+    "mismatches": "Mismatches",
+    "open": "Open",
+    "runBy": "Run by",
+    "emptyHistory": "No runs yet. Pick a date range and run one.",
+    "detailTitle": "Run #{{id}}",
+    "back": "Back to reconciliation",
+    "filterOpen": "Open",
+    "filterResolved": "Resolved",
+    "filterAll": "All",
+    "noItems": "No mismatches here. Everything matched.",
+    "table": {
+      "type": "Type",
+      "payment": "Payment",
+      "details": "Details",
+      "status": "State"
+    },
+    "resolve": "Resolve",
+    "resolveTitle": "Resolve mismatch",
+    "resolveBody": "Explain what you found or did. The note is kept in the audit log.",
+    "note": "Note",
+    "resolved": "Resolved",
+    "resolvedBy": "Resolved by {{name}}",
+    "resolvedDone": "Marked as resolved.",
+    "noPayment": "No matching payment",
+    "type": {
+      "callback_success_payment_not_success": "Paid at M-Pesa, not in PayDesk",
+      "payment_success_no_callback": "Paid, no M-Pesa callback",
+      "amount_mismatch": "Amount differs",
+      "duplicate_receipt": "Duplicate receipt",
+      "stuck_pending": "Stuck pending"
+    },
+    "detail": {
+      "receipt": "Receipt {{receipt}}",
+      "paymentStatus": "PayDesk status: {{status}}",
+      "noMatchingPayment": "Checkout {{checkout}} matches no payment",
+      "settledBy": "Settled by: {{source}}",
+      "expectedActual": "{{source}}: expected KES {{expected}}, found {{actual}}",
+      "missing": "missing",
+      "source": {
+        "callback": "Callback",
+        "ledger_credit": "Ledger credit",
+        "ledger_reversal": "Ledger reversal"
+      },
+      "heldBy": "Receipt already on payment #{{id}}",
+      "overdue": "{{minutes}} min past expiry"
+    },
+    "dateRange": "Date range"
+  },
+  "audit": {
+    "title": "Audit log",
+    "subtitle": "Every sign-in, KYC decision, payment change and reconciliation action. Append-only.",
+    "action": "Action",
+    "allActions": "All actions",
+    "actor": "Actor",
+    "system": "System",
+    "entity": "Entity",
+    "when": "When",
+    "from": "From",
+    "to": "To",
+    "ip": "IP address",
+    "changes": "Changes",
+    "before": "Before",
+    "after": "After",
+    "viewChanges": "View changes",
+    "entityType": {
+      "user": "User",
+      "merchant": "Merchant",
+      "kyc_document": "KYC document",
+      "payment": "Payment",
+      "reconciliation_run": "Reconciliation run",
+      "reconciliation_item": "Reconciliation item"
+    },
+    "empty": "No audit entries match these filters."
   }
 }

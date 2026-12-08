@@ -128,6 +128,33 @@ export const documentDecisionSchema = z
 /** POST /admin/merchants/{id}/reject and /suspend */
 export const reasonSchema = z.object({ reason: z.string().trim().min(1).max(1000) });
 
+// --- Reconciliation (Phase 6) ---
+
+/** Longest range one reconciliation run may cover (paydesk.reconciliation.max_range_days). */
+export const MAX_RECONCILIATION_DAYS = 92;
+
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Pick a date.');
+
+/** POST /admin/reconciliation/runs. The API also refuses future dates. */
+export const reconciliationRunSchema = z
+  .object({ from: isoDate, to: isoDate })
+  .refine((v) => v.from <= v.to, {
+    path: ['to'],
+    message: 'The end date must be on or after the start date.',
+  })
+  .refine(
+    (v) =>
+      (Date.parse(`${v.to}T00:00:00Z`) - Date.parse(`${v.from}T00:00:00Z`)) / 86_400_000 + 1 <=
+      MAX_RECONCILIATION_DAYS,
+    { path: ['to'], message: `A run can cover at most ${MAX_RECONCILIATION_DAYS} days.` },
+  );
+export type ReconciliationRunInput = z.infer<typeof reconciliationRunSchema>;
+
+/** POST /admin/reconciliation/items/{id}/resolve */
+export const resolveItemSchema = z.object({
+  note: z.string().trim().min(1, 'Add a note.').max(1000),
+});
+
 // --- Payments (Phase 4) ---
 
 /** Daraja's STK Push ceiling (CreatePaymentRequest::MAX_AMOUNT). */
