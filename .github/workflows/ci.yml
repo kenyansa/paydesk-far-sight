@@ -4,7 +4,8 @@
 #        matching docker compose. M-Pesa is faked (phpunit.xml), so no
 #        Daraja credentials are needed.
 #   web  ESLint, TypeScript, Prettier, Jest and the Vite production build
-#        for the npm workspaces (web, packages/shared).
+#        for the npm workspaces (web, mobile, packages/shared), plus the
+#        mobile app's Jest suite and an offline Metro bundle (expo export).
 name: CI
 
 on:
@@ -90,7 +91,7 @@ jobs:
         run: php artisan test
 
   web:
-    name: Web (ESLint, types, Prettier, Jest, build)
+    name: Web + mobile (ESLint, types, Prettier, Jest, build)
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -114,8 +115,17 @@ jobs:
       - name: Prettier
         run: npm run format:check
 
-      - name: Jest
+      - name: Jest (web)
         run: npm test -w web -- --ci
+
+      - name: Jest (mobile)
+        run: npm test -w mobile -- --ci
 
       - name: Build
         run: npm run build -w web
+
+      - name: Bundle mobile app (Metro, Android)
+        working-directory: mobile
+        env:
+          EXPO_OFFLINE: '1'
+        run: npx expo export --platform android --output-dir ${{ runner.temp }}/mobile-export

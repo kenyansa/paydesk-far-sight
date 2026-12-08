@@ -491,5 +491,64 @@
     "rangeTooLong": "A run can cover at most 92 days.",
     "noteRequired": "Add a note.",
     "wholeShillings": "Whole shillings only."
+  },
+  "mobile": {
+    "tabs": {
+      "pay": "Pay",
+      "history": "History"
+    },
+    "login": {
+      "title": "Log in to pay",
+      "subtitle": "Use your PayDesk payer account. We will email you a 6-digit code.",
+      "notPayer": "This app is for payer accounts. Merchants and administrators use the PayDesk web portal."
+    },
+    "pay": {
+      "title": "Pay a merchant",
+      "searchLabel": "Merchant",
+      "searchPlaceholder": "Search by business name",
+      "noMerchants": "No active merchant matches “{{q}}”.",
+      "noMerchantsYet": "No merchants can accept payments yet.",
+      "payMerchant": "Pay {{merchant}}",
+      "change": "Change",
+      "chooseMerchant": "Choose the merchant you are paying.",
+      "yourPhone": "Your M-Pesa number",
+      "phoneHint": "The M-Pesa prompt goes to the number on your account.",
+      "referenceOptional": "Reference (optional)",
+      "referenceHint": "An invoice or account number the merchant gave you",
+      "submit": "Pay",
+      "submitAmount": "Pay KES {{amount}}",
+      "howItWorks": "You will get an M-Pesa prompt on your phone. Enter your PIN to approve it."
+    },
+    "payment": {
+      "title": "Payment",
+      "to": "To {{merchant}}",
+      "waiting": "Check your phone and enter your M-Pesa PIN.",
+      "expired": "The prompt has expired. We are confirming the final status with M-Pesa…",
+      "checkNow": "Check status",
+      "success": "Payment successful",
+      "done": "Done",
+      "reversedNote": "This payment was later reversed by PayDesk.",
+      "reason": {
+        "failed": "M-Pesa could not complete the payment.",
+        "cancelled": "The M-Pesa prompt was cancelled.",
+        "timeout": "The M-Pesa prompt was not answered in time."
+      }
+    },
+    "receipt": {
+      "share": "Share receipt",
+      "shareTitle": "PayDesk payment receipt",
+      "merchant": "Paid to",
+      "amount": "Amount",
+      "mpesaReceipt": "M-Pesa receipt",
+      "reference": "Reference",
+      "date": "Date",
+      "phone": "Phone"
+    },
+    "history": {
+      "title": "Your payments",
+      "empty": "You have not made any payments yet.",
+      "emptyAction": "Pay a merchant",
+      "rowLabel": "{{merchant}}, KES {{amount}}, {{status}}"
+    }
   }
 }

@@ -19,6 +19,7 @@ export default tseslint.config(
       '**/coverage/**',
       'api/**',
       'mobile/.expo/**',
+      'mobile/expo-env.d.ts',
     ],
   },
   js.configs.recommended,
@@ -52,6 +53,16 @@ export default tseslint.config(
   },
   {
     files: ['web/src/**/*.test.{ts,tsx}', 'web/src/test/**'],
+    languageOptions: { globals: { ...globals.jest, ...globals.node } },
+  },
+  // Mobile app (Expo / React Native).
+  {
+    files: ['mobile/src/**/*.{ts,tsx}'],
+    plugins: { 'react-hooks': reactHooks },
+    rules: { ...reactHooks.configs.recommended.rules },
+  },
+  {
+    files: ['mobile/src/**/*.test.{ts,tsx}', 'mobile/jest.setup.ts'],
     languageOptions: { globals: { ...globals.jest, ...globals.node } },
   },
   // Turn off stylistic rules that Prettier handles.

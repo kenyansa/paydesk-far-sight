@@ -491,5 +491,64 @@
     "rangeTooLong": "Upatanisho mmoja hauwezi kuzidi siku 92.",
     "noteRequired": "Andika maelezo.",
     "wholeShillings": "Shilingi kamili tu."
+  },
+  "mobile": {
+    "tabs": {
+      "pay": "Lipa",
+      "history": "Historia"
+    },
+    "login": {
+      "title": "Ingia ili ulipe",
+      "subtitle": "Tumia akaunti yako ya mlipaji ya PayDesk. Tutakutumia nambari ya tarakimu 6 kwa barua pepe.",
+      "notPayer": "Programu hii ni ya akaunti za walipaji. Wafanyabiashara na wasimamizi hutumia tovuti ya PayDesk."
+    },
+    "pay": {
+      "title": "Mlipe mfanyabiashara",
+      "searchLabel": "Mfanyabiashara",
+      "searchPlaceholder": "Tafuta kwa jina la biashara",
+      "noMerchants": "Hakuna mfanyabiashara anayelingana na “{{q}}”.",
+      "noMerchantsYet": "Bado hakuna mfanyabiashara anayeweza kupokea malipo.",
+      "payMerchant": "Mlipe {{merchant}}",
+      "change": "Badilisha",
+      "chooseMerchant": "Chagua mfanyabiashara unayemlipa.",
+      "yourPhone": "Nambari yako ya M-Pesa",
+      "phoneHint": "Ombi la M-Pesa litatumwa kwa nambari iliyo kwenye akaunti yako.",
+      "referenceOptional": "Kumbukumbu (si lazima)",
+      "referenceHint": "Nambari ya ankara au akaunti uliyopewa na mfanyabiashara",
+      "submit": "Lipa",
+      "submitAmount": "Lipa KES {{amount}}",
+      "howItWorks": "Utapokea ombi la M-Pesa kwenye simu yako. Weka PIN yako ili kuidhinisha."
+    },
+    "payment": {
+      "title": "Malipo",
+      "to": "Kwa {{merchant}}",
+      "waiting": "Angalia simu yako na uweke PIN yako ya M-Pesa.",
+      "expired": "Muda wa ombi umeisha. Tunathibitisha hali ya mwisho na M-Pesa…",
+      "checkNow": "Angalia hali",
+      "success": "Malipo yamefaulu",
+      "done": "Maliza",
+      "reversedNote": "Malipo haya yalirejeshwa baadaye na PayDesk.",
+      "reason": {
+        "failed": "M-Pesa haikuweza kukamilisha malipo.",
+        "cancelled": "Ombi la M-Pesa lilighairiwa.",
+        "timeout": "Ombi la M-Pesa halikujibiwa kwa wakati."
+      }
+    },
+    "receipt": {
+      "share": "Shiriki risiti",
+      "shareTitle": "Risiti ya malipo ya PayDesk",
+      "merchant": "Umelipa",
+      "amount": "Kiasi",
+      "mpesaReceipt": "Risiti ya M-Pesa",
+      "reference": "Kumbukumbu",
+      "date": "Tarehe",
+      "phone": "Simu"
+    },
+    "history": {
+      "title": "Malipo yako",
+      "empty": "Bado hujafanya malipo yoyote.",
+      "emptyAction": "Mlipe mfanyabiashara",
+      "rowLabel": "{{merchant}}, KES {{amount}}, {{status}}"
+    }
   }
 }

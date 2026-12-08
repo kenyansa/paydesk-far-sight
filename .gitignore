@@ -26,6 +26,8 @@ coverage/
 /mobile/.expo/
 /mobile/ios/
 /mobile/android/
+/mobile/expo-env.d.ts
+/mobile/dist/
 
 # Editors and OS
 .idea/
