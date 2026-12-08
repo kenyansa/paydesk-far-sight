@@ -28,8 +28,7 @@ x-laravel: &laravel
     DB_USERNAME: ${DB_USERNAME:-paydesk}
     DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the root .env}
     REDIS_HOST: redis
-    MAIL_HOST: mailpit
-    MAIL_PORT: 1025
+    # Mail settings come from api/.env (Mailpit by default, or a real SMTP server).
   depends_on:
     postgres:
       condition: service_healthy
