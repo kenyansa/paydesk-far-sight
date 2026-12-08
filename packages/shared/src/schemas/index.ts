@@ -26,6 +26,28 @@ const accountFields = {
   locale: z.enum(['en', 'sw']).optional(),
 };
 
+/** Step 1 of registration: the account fields every type shares. */
+export const accountSchema = z.object(accountFields);
+export type AccountInput = z.infer<typeof accountSchema>;
+
+/** Step 2 of registration: business details for a private business. */
+export const privateBusinessSchema = z.object({
+  business_name: z.string().trim().min(1).max(255),
+  registration_no: z.string().trim().min(1).max(50),
+  kra_pin: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(KRA_PIN_REGEX, 'Use the KRA PIN format, e.g. P051234567X.'),
+});
+
+/** Step 2 of registration: entity details for a government entity. */
+export const governmentEntitySchema = z.object({
+  business_name: z.string().trim().min(1).max(255),
+  entity_code: z.string().trim().min(1).max(50),
+  department: z.string().trim().min(1).max(255),
+});
+
 /** POST /auth/register. The fields switch on `type` (RegisterRequest). */
 export const registerSchema = z.discriminatedUnion('type', [
   z.object({

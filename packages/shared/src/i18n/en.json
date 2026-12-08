@@ -1,1 +1,342 @@
-{}
+{
+  "app": {
+    "name": "PayDesk",
+    "tagline": "Collect M-Pesa payments with confidence",
+    "skipToContent": "Skip to content",
+    "loading": "Loading…",
+    "offline": "You are offline. Changes will not be saved until your connection returns.",
+    "currency": "KES"
+  },
+  "common": {
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "saving": "Saving…",
+    "back": "Back",
+    "next": "Next",
+    "continue": "Continue",
+    "edit": "Edit",
+    "delete": "Delete",
+    "view": "View",
+    "open": "Open",
+    "search": "Search",
+    "all": "All",
+    "none": "None",
+    "yes": "Yes",
+    "no": "No",
+    "reason": "Reason",
+    "previous": "Previous",
+    "pageOf": "Page {{page}} of {{total}}",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "showTable": "Show as table",
+    "showChart": "Show as chart",
+    "notAvailable": "—"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "generic": "Something went wrong. Please try again.",
+    "network": "Could not reach PayDesk. Check your connection and try again.",
+    "boundary": "This page hit an unexpected error.",
+    "reload": "Reload page",
+    "notFound": "Page not found",
+    "notFoundBody": "The page you are looking for does not exist.",
+    "goHome": "Go to home",
+    "tooManyRequests": "Too many attempts. Please wait a minute and try again."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "transactions": "Transactions",
+    "onboarding": "Onboarding",
+    "settings": "Settings",
+    "kycQueue": "KYC queue",
+    "allTransactions": "All transactions",
+    "openMenu": "Open menu",
+    "mainNavigation": "Main navigation",
+    "userMenu": "User menu",
+    "signOut": "Sign out",
+    "language": "Language"
+  },
+  "roles": {
+    "merchant": "Merchant",
+    "admin": "Admin",
+    "payer": "Payer"
+  },
+  "merchantType": {
+    "private": "Private business",
+    "government": "Government entity"
+  },
+  "landing": {
+    "title": "Get paid by M-Pesa in minutes",
+    "subtitle": "Register your business, pass KYC once, and send STK Push payment requests your customers approve with their PIN.",
+    "choosePath": "How are you registering?",
+    "privateTitle": "Private business",
+    "privateBody": "Shops, schools, clinics and other registered businesses. You will need your business certificate, KRA PIN and ID.",
+    "governmentTitle": "Government entity",
+    "governmentBody": "County and national government offices. You will need an authorisation letter, the entity ID and the officer's ID.",
+    "start": "Start registration",
+    "haveAccount": "Already registered?",
+    "logIn": "Log in"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "name": "Full name",
+    "phone": "M-Pesa phone number",
+    "phoneHint": "Format 2547XXXXXXXX",
+    "passwordHint": "At least 8 characters, with a letter and a number",
+    "login": {
+      "title": "Log in",
+      "subtitle": "Enter your email and password. We will email you a 6-digit code.",
+      "submit": "Continue",
+      "submitting": "Checking…",
+      "noAccount": "New to PayDesk?",
+      "register": "Create an account"
+    },
+    "otp": {
+      "title": "Enter your code",
+      "sentTo": "We sent a 6-digit code to {{email}}. It expires in 5 minutes.",
+      "label": "6-digit code",
+      "submit": "Verify",
+      "submitting": "Verifying…",
+      "resend": "Resend code",
+      "resendIn": "Resend code in {{seconds}}s",
+      "resent": "We sent you a new code.",
+      "useDifferentAccount": "Use a different account"
+    },
+    "verifyEmail": {
+      "title": "Verify your email",
+      "subtitle": "Enter the code we emailed to {{email}} to confirm your address.",
+      "subtitleNoEmail": "Enter the code we emailed you to confirm your address.",
+      "success": "Email verified. You can now log in.",
+      "missing": "This verification link has expired. Log in to get a new code.",
+      "goToLogin": "Go to login"
+    },
+    "register": {
+      "title": "Create your account",
+      "stepAccount": "Account",
+      "stepBusiness": "Business details",
+      "stepOf": "Step {{step}} of {{total}}",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "businessName": "Business name",
+      "entityName": "Entity name",
+      "registrationNo": "Business registration number",
+      "kraPin": "KRA PIN",
+      "kraPinHint": "For example P051234567X",
+      "entityCode": "Entity code",
+      "department": "Department",
+      "officerName": "Officer's full name"
+    },
+    "signedOut": "You have been signed out.",
+    "sessionExpired": "Your session has expired. Please log in again.",
+    "payerOnWeb": {
+      "title": "Use the PayDesk mobile app",
+      "body": "Payer accounts pay merchants from the PayDesk mobile app. This web portal is for merchants and administrators."
+    }
+  },
+  "status": {
+    "payment": {
+      "initiated": "Initiated",
+      "pending": "Pending",
+      "success": "Paid",
+      "failed": "Failed",
+      "cancelled": "Cancelled",
+      "timeout": "Timed out",
+      "reversed": "Reversed"
+    },
+    "merchant": {
+      "draft": "Draft",
+      "submitted": "Submitted",
+      "under_review": "Under review",
+      "active": "Active",
+      "rejected": "Changes needed",
+      "suspended": "Suspended"
+    },
+    "kyc": {
+      "pending": "Pending review",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    }
+  },
+  "kyc": {
+    "docType": {
+      "business_cert": "Business registration certificate",
+      "kra_pin": "KRA PIN certificate",
+      "national_id": "National ID",
+      "auth_letter": "Authorisation letter",
+      "entity_id": "Entity ID"
+    },
+    "docHint": {
+      "business_cert": "The certificate issued by the Business Registration Service.",
+      "kra_pin": "Your business KRA PIN certificate.",
+      "national_id": "The owner's or officer's national ID (both sides).",
+      "auth_letter": "A signed letter authorising this officer to collect payments.",
+      "entity_id": "The official identification of the government entity."
+    },
+    "fileRules": "PDF, JPG or PNG, up to {{size}} MB",
+    "upload": "Upload",
+    "uploading": "Uploading…",
+    "replace": "Replace",
+    "uploaded": "Document uploaded.",
+    "deleted": "Document removed.",
+    "deleteConfirm": "Remove this document?",
+    "fileTooLarge": "This file is larger than {{size}} MB.",
+    "fileWrongType": "Upload a PDF, JPG or PNG file.",
+    "verificationNote": "Automated check",
+    "rejectReason": "Why it was rejected"
+  },
+  "onboarding": {
+    "title": "Set up your account",
+    "subtitle": "Upload your documents and submit them for review. Payments unlock once an administrator approves your KYC.",
+    "progress": "{{done}} of {{total}} documents uploaded",
+    "documents": "Documents",
+    "details": "Business details",
+    "detailsSaved": "Details saved.",
+    "rejectedTitle": "Your application needs changes",
+    "rejectedBody": "Fix the items below, then submit again.",
+    "submit": "Submit for review",
+    "submitting": "Submitting…",
+    "submitHint": "Upload every document to submit.",
+    "submitted": "Submitted for review."
+  },
+  "review": {
+    "title": "Your application is under review",
+    "body": "Thanks, {{name}}. We are checking your documents. You will get an email when there is a decision, usually within one working day.",
+    "stepSubmitted": "Documents submitted",
+    "stepChecks": "Automated checks",
+    "stepDecision": "Administrator decision",
+    "noPayments": "Payment requests unlock once your account is approved.",
+    "suspendedTitle": "Your account is suspended",
+    "suspendedBody": "{{name}} cannot collect payments right now. Contact PayDesk support for help."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "today": "Today's collections",
+    "successRate": "Success rate",
+    "successRateHint": "Last 30 days",
+    "pending": "Pending",
+    "pendingHint": "Waiting for the payer",
+    "failed": "Failed",
+    "failedHint": "Last 30 days",
+    "last7": "{{amount}} in the last 7 days",
+    "chartTitle": "Collections, last 14 days",
+    "chartDescription": "Successful M-Pesa payments per day (KES)",
+    "chartDate": "Date",
+    "chartAmount": "Collected (KES)",
+    "chartCount": "Payments",
+    "recent": "Recent transactions",
+    "viewAll": "View all",
+    "empty": "No payments yet. Create your first payment request."
+  },
+  "payments": {
+    "new": "New payment",
+    "newTitle": "Request a payment",
+    "newDescription": "The payer gets an M-Pesa prompt on their phone and confirms with their PIN.",
+    "amount": "Amount (KES)",
+    "payerPhone": "Payer phone",
+    "reference": "Reference",
+    "referenceHint": "Your own reference, e.g. an invoice number",
+    "description": "Description (optional)",
+    "send": "Send payment request",
+    "sending": "Sending…",
+    "waiting": "Waiting for the payer to enter their PIN…",
+    "sendingPush": "Sending the M-Pesa prompt…",
+    "expiresIn": "The prompt expires in {{time}}",
+    "received": "Payment received",
+    "receipt": "M-Pesa receipt {{receipt}}",
+    "failedTitle": "Payment not completed",
+    "retry": "Send again",
+    "another": "New payment",
+    "table": {
+      "date": "Date",
+      "reference": "Reference",
+      "phone": "Phone",
+      "amount": "Amount",
+      "status": "Status",
+      "receipt": "Receipt",
+      "merchant": "Merchant"
+    },
+    "filters": {
+      "search": "Search reference, phone or receipt",
+      "status": "Status",
+      "from": "From",
+      "to": "To",
+      "clear": "Clear filters"
+    },
+    "empty": "No payments match these filters.",
+    "detail": {
+      "title": "Payment {{reference}}",
+      "timeline": "Timeline",
+      "failureReason": "Reason",
+      "paidAt": "Paid at",
+      "createdAt": "Created",
+      "checkoutId": "Checkout request",
+      "description": "Description"
+    },
+    "source": {
+      "api": "PayDesk",
+      "callback": "M-Pesa callback",
+      "sweeper": "Status check",
+      "admin": "Administrator"
+    }
+  },
+  "admin": {
+    "queue": {
+      "title": "KYC queue",
+      "subtitle": "Merchants waiting for a KYC decision, oldest first.",
+      "business": "Business",
+      "type": "Type",
+      "owner": "Owner",
+      "submitted": "Submitted",
+      "documents": "Documents",
+      "status": "Status",
+      "empty": "Nothing to review. Nice work."
+    },
+    "merchant": {
+      "back": "Back to the queue",
+      "owner": "Owner",
+      "details": "Business details",
+      "documents": "Documents",
+      "preview": "Preview",
+      "openNewTab": "Open in a new tab",
+      "approveDoc": "Approve",
+      "rejectDoc": "Reject",
+      "rejectDocTitle": "Reject {{doc}}",
+      "rejectDocBody": "The merchant will see this reason and can upload a new file.",
+      "approve": "Approve merchant",
+      "approveHint": "Approve every document first.",
+      "reject": "Reject application",
+      "rejectTitle": "Reject this application",
+      "rejectBody": "The merchant is emailed this reason and can fix and resubmit.",
+      "suspend": "Suspend merchant",
+      "suspendTitle": "Suspend {{name}}",
+      "suspendBody": "The merchant stops collecting payments immediately. This cannot be undone from the portal.",
+      "decisions": "Decision",
+      "approved": "Merchant approved and notified.",
+      "rejected": "Application rejected and merchant notified.",
+      "suspended": "Merchant suspended.",
+      "docDecided": "Decision saved.",
+      "noDocument": "Not uploaded",
+      "notUnderReview": "Decisions are available while the merchant is under review."
+    },
+    "transactions": {
+      "title": "All transactions",
+      "subtitle": "Every payment across all merchants."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "languageHint": "Used for the portal and for the emails we send you.",
+    "languageSaved": "Language updated.",
+    "profile": "Profile",
+    "business": "Business"
+  },
+  "languages": {
+    "en": "English",
+    "sw": "Kiswahili"
+  }
+}

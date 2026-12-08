@@ -254,3 +254,29 @@ export type PaymentErrorCode =
   | 'idempotency_conflict'
   | 'payment_not_retryable'
   | 'invalid_transition';
+
+// --- Dashboard (GET /dashboard/summary) ---
+
+export interface CollectedTotal {
+  /** Whole KES. */
+  amount: number;
+  count: number;
+}
+
+export interface DashboardSummary {
+  currency: 'KES';
+  totals: { today: CollectedTotal; last_7_days: CollectedTotal; last_30_days: CollectedTotal };
+  /** Percent of decided payments (last 30 days) that succeeded; null if none yet. */
+  success_rate: number | null;
+  /** Payments created in the last 30 days, per status. */
+  status_counts: Record<PaymentStatus, number>;
+  /** Payments still waiting (initiated or pending), any age. */
+  open_count: number;
+  /** Last 14 Nairobi days, oldest first, zero-filled. */
+  daily: { date: string; amount: number; count: number }[];
+  recent: Payment[];
+}
+
+export interface DashboardSummaryResponse {
+  data: DashboardSummary;
+}
