@@ -9,3 +9,85 @@ export interface ApiError {
   code: string;
   errors?: Record<string, string[]>;
 }
+
+// --- Auth (Phase 2) ---
+
+export type UserRole = 'merchant' | 'admin' | 'payer';
+export type Locale = 'en' | 'sw';
+export type MerchantType = 'private' | 'government';
+export type MerchantStatus =
+  'draft' | 'submitted' | 'under_review' | 'active' | 'rejected' | 'suspended';
+export type OtpPurpose = 'login' | 'email_verify';
+
+/** UserResource */
+export interface User {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+  role: UserRole;
+  locale: Locale;
+  email_verified_at: string | null;
+}
+
+/** MerchantResource */
+export interface Merchant {
+  id: number;
+  type: MerchantType;
+  business_name: string;
+  registration_no: string | null;
+  kra_pin: string | null;
+  entity_code: string | null;
+  department: string | null;
+  status: MerchantStatus;
+  rejection_reason: string | null;
+  shortcode: string;
+}
+
+/**
+ * An OTP challenge. `purpose` tells the client which screen comes next:
+ * `login` → POST /auth/verify-otp, `email_verify` → POST /auth/verify-email.
+ */
+export interface OtpChallenge {
+  challenge_id: string;
+  purpose: OtpPurpose;
+  expires_at: string;
+}
+
+/** GET /me, PATCH /me/locale. `merchant` is null for admins and payers. */
+export interface Profile {
+  user: User;
+  merchant: Merchant | null;
+}
+
+/** POST /auth/register (201) */
+export interface RegisterResponse extends Profile {
+  challenge: OtpChallenge;
+}
+
+/** POST /auth/login, POST /auth/resend-otp */
+export interface ChallengeResponse {
+  challenge: OtpChallenge;
+}
+
+/** POST /auth/verify-otp */
+export interface VerifyOtpResponse extends Profile {
+  token: string;
+  token_expires_at: string;
+}
+
+/** POST /auth/verify-email */
+export interface VerifyEmailResponse {
+  user: User;
+}
+
+/** Auth error codes the UI may branch on (besides the generic ones). */
+export type AuthErrorCode =
+  | 'invalid_credentials'
+  | 'otp_invalid'
+  | 'otp_expired'
+  | 'otp_locked'
+  | 'otp_invalid_challenge'
+  | 'forbidden_role'
+  | 'unauthenticated'
+  | 'too_many_requests';
