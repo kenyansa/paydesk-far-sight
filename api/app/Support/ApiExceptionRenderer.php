@@ -7,6 +7,7 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Exceptions\InvalidSignatureException;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -40,6 +41,11 @@ final class ApiExceptionRenderer
             // ModelNotFoundException is usually wrapped in NotFoundHttpException by then.
             $e instanceof ModelNotFoundException, $e instanceof NotFoundHttpException => self::json(
                 'Resource not found.', 'not_found', 404,
+            ),
+
+            // Expired or tampered signed URL (KYC file links).
+            $e instanceof InvalidSignatureException => self::json(
+                'This link has expired or is invalid.', 'invalid_signature', 403,
             ),
 
             $e instanceof ThrottleRequestsException => self::json(

@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Auth\Http\Middleware\EnsureRole;
+use App\Modules\Merchants\Http\Middleware\EnsureMerchantActive;
 use App\Support\ApiExceptionRenderer;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -19,6 +20,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             // ->middleware('role:merchant') or 'role:merchant,admin'
             'role' => EnsureRole::class,
+            // Payment routes: 403 merchant_not_active until KYC is approved.
+            'merchant.active' => EnsureMerchantActive::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -4,5 +4,13 @@
     "Use this code to finish signing in to PayDesk.": "Tumia msimbo huu kukamilisha kuingia kwenye PayDesk.",
     "Use this code to verify your email address.": "Tumia msimbo huu kuthibitisha anwani yako ya barua pepe.",
     "The code expires in :minutes minutes.": "Msimbo huu utaisha muda baada ya dakika :minutes.",
-    "If you didn't request this, you can ignore this email.": "Ikiwa hukuomba hili, unaweza kupuuza barua pepe hii."
+    "If you didn't request this, you can ignore this email.": "Ikiwa hukuomba hili, unaweza kupuuza barua pepe hii.",
+    "Your PayDesk account is approved": "Akaunti yako ya PayDesk imeidhinishwa",
+    "Your PayDesk KYC needs changes": "KYC yako ya PayDesk inahitaji marekebisho",
+    "Your PayDesk account is suspended": "Akaunti yako ya PayDesk imesimamishwa",
+    ":name has passed KYC. You can now collect M-Pesa payments.": ":name imepita KYC. Sasa unaweza kupokea malipo ya M-Pesa.",
+    "We could not approve :name yet. Fix the items below and submit again.": "Hatukuweza kuidhinisha :name bado. Rekebisha mambo yaliyo hapa chini kisha uwasilishe tena.",
+    ":name has been suspended and cannot collect payments. Contact support for help.": ":name imesimamishwa na haiwezi kupokea malipo. Wasiliana na usaidizi kwa msaada.",
+    "Reason": "Sababu",
+    "Open PayDesk": "Fungua PayDesk"
 }

@@ -3,6 +3,10 @@
 use App\Http\Controllers\HealthController;
 use App\Modules\Auth\Http\Controllers\AuthController;
 use App\Modules\Auth\Http\Controllers\MeController;
+use App\Modules\Kyc\Http\Controllers\AdminKycController;
+use App\Modules\Kyc\Http\Controllers\KycController;
+use App\Modules\Kyc\Http\Controllers\KycFileController;
+use App\Modules\Merchants\Http\Controllers\MerchantController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -31,3 +35,32 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [MeController::class, 'show'])->name('me');
     Route::patch('/me/locale', [MeController::class, 'updateLocale'])->name('me.locale');
 });
+
+// --- Merchant onboarding and KYC (role:merchant, always the caller's own merchant) ---
+Route::middleware(['auth:sanctum', 'role:merchant'])->prefix('merchant')->name('merchant.')->group(function () {
+    Route::get('/', [MerchantController::class, 'show'])->name('show');
+    Route::patch('/', [MerchantController::class, 'update'])->name('update');
+
+    Route::prefix('kyc')->name('kyc.')->controller(KycController::class)->group(function () {
+        Route::get('/requirements', 'requirements')->name('requirements');
+        Route::post('/documents', 'store')->name('documents.store');
+        Route::delete('/documents/{document}', 'destroy')->whereNumber('document')->name('documents.destroy');
+        Route::post('/submit', 'submit')->name('submit');
+    });
+});
+
+// --- Admin KYC review (role:admin) ---
+Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->name('admin.')
+    ->controller(AdminKycController::class)->group(function () {
+        Route::get('/kyc/queue', 'queue')->name('kyc.queue');
+        Route::post('/kyc/documents/{document}/decision', 'decide')->name('kyc.documents.decide');
+        Route::get('/merchants/{merchant}', 'show')->name('merchants.show');
+        Route::post('/merchants/{merchant}/approve', 'approve')->name('merchants.approve');
+        Route::post('/merchants/{merchant}/reject', 'reject')->name('merchants.reject');
+        Route::post('/merchants/{merchant}/suspend', 'suspend')->name('merchants.suspend');
+    });
+
+// --- KYC file download: the short-lived signature is the authorisation (no token) ---
+Route::get('/kyc/documents/{document}/file', KycFileController::class)
+    ->middleware(['signed:relative', 'throttle:60,1'])
+    ->name('kyc.documents.file');

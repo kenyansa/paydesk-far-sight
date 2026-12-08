@@ -10,6 +10,8 @@ return [
         'disk' => env('KYC_DISK', 'kyc'),
         // Lifetime of the signed URLs admins use to view documents.
         'signed_url_ttl_minutes' => (int) env('KYC_SIGNED_URL_TTL_MINUTES', 5),
+        // Largest accepted upload (PDF, JPG or PNG).
+        'max_upload_kb' => (int) env('KYC_MAX_UPLOAD_KB', 5120),
     ],
 
     'auth' => [

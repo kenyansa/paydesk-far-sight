@@ -2,8 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\Merchant;
+use App\Modules\Merchants\Policies\MerchantPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,6 +26,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureRateLimiting();
+
+        // Policies live in their modules, outside Laravel's auto-discovery path.
+        Gate::policy(Merchant::class, MerchantPolicy::class);
     }
 
     /**

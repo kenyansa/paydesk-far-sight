@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Auth\Http\Resources;
+namespace App\Modules\Merchants\Http\Resources;
 
 use App\Models\Merchant;
 use Illuminate\Http\Request;

@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\KycDocument;
 use App\Models\LedgerEntry;
 use App\Models\Merchant;
 use App\Models\Payment;
@@ -7,10 +8,12 @@ use App\Models\User;
 use App\Modules\Auth\Enums\UserRole;
 use App\Modules\Merchants\Enums\MerchantStatus;
 use App\Modules\Payments\Enums\PaymentStatus;
+use Illuminate\Support\Facades\Storage;
 
 /* The demo seed data must be complete and internally consistent. */
 
 beforeEach(function () {
+    Storage::fake('kyc'); // the seeder writes placeholder KYC files
     $this->seed();
 });
 
@@ -18,7 +21,7 @@ it('creates one account per demo role', function () {
     expect(User::where('email', 'admin@paydesk.test')->value('role'))->toBe(UserRole::Admin)
         ->and(User::where('email', 'payer@paydesk.test')->value('role'))->toBe(UserRole::Payer)
         ->and(Merchant::whereRelation('user', 'email', 'merchant@paydesk.test')->value('status'))->toBe(MerchantStatus::Active)
-        ->and(Merchant::whereRelation('user', 'email', 'gov@paydesk.test')->value('status'))->toBe(MerchantStatus::Submitted);
+        ->and(Merchant::whereRelation('user', 'email', 'gov@paydesk.test')->value('status'))->toBe(MerchantStatus::UnderReview);
 });
 
 it('seeds payments in every status, each with a timeline', function () {
@@ -36,4 +39,14 @@ it('keeps the ledger balance consistent with successful payments', function () {
 
     // Reversed payments are credited then reversed, so they net to zero.
     expect($last->balance_after)->toBe((int) $expected);
+});
+
+it('stores a real file for every seeded KYC document', function () {
+    $documents = KycDocument::all();
+
+    expect($documents)->not->toBeEmpty();
+    foreach ($documents as $document) {
+        Storage::disk('kyc')->assertExists($document->file_path);
+        expect(Storage::disk('kyc')->get($document->file_path))->toStartWith('%PDF-1.4');
+    }
 });
