@@ -37,7 +37,9 @@ class AuditLogger
      * @param  Model|null  $entity  the record acted on (stored as entity_type + entity_id)
      * @param  array<string, mixed>|null  $before  state before the change
      * @param  array<string, mixed>|null  $after  state after the change, or event details
-     * @param  User|null  $actor  defaults to the authenticated user; null for system actions
+     * @param  User|null  $actor  defaults to the authenticated user
+     * @param  bool  $system  a system step (queue job, scheduler): recorded with no actor,
+     *                        even if a user happens to be signed in (e.g. a sync queue)
      */
     public function log(
         string $action,
@@ -45,8 +47,9 @@ class AuditLogger
         ?array $before = null,
         ?array $after = null,
         ?User $actor = null,
+        bool $system = false,
     ): AuditLog {
-        $actor ??= $this->currentUser();
+        $actor = $system ? null : ($actor ?? $this->currentUser());
 
         // Queue jobs and console commands have no real client request to record.
         $hasClient = ! app()->runningInConsole() || app()->runningUnitTests();

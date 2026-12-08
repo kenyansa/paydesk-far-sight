@@ -2,17 +2,14 @@
 
 namespace App\Modules\Auth\Services;
 
-use App\Models\NotificationLog;
 use App\Models\OtpChallenge;
 use App\Models\User;
 use App\Modules\Auth\Enums\OtpPurpose;
 use App\Modules\Auth\Mail\OtpCodeMail;
-use App\Modules\Notifications\Enums\NotificationChannel;
-use App\Modules\Notifications\Enums\NotificationStatus;
+use App\Modules\Notifications\MailNotifier;
 use App\Support\ApiException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
 
 /**
  * Issues and checks one-time passwords (login and email verification).
@@ -24,6 +21,8 @@ use Illuminate\Support\Facades\Mail;
  */
 class OtpService
 {
+    public function __construct(private readonly MailNotifier $notifier) {}
+
     /**
      * Create a challenge for the user and email them the code.
      * Any earlier open challenge with the same purpose is closed, so only the
@@ -137,22 +136,9 @@ class OtpService
             ->update(['consumed_at' => now()]);
     }
 
-    /**
-     * Queue the email and record it in notifications_log. The log never holds
-     * the code; email is the only channel (no SMS, CLAUDE.md).
-     */
+    /** Queue the email; the notifications_log row never holds the code. */
     private function deliver(User $user, OtpPurpose $purpose, string $code): void
     {
-        Mail::to($user)->queue(
-            (new OtpCodeMail($code, $purpose))->locale($user->locale->value),
-        );
-
-        NotificationLog::create([
-            'user_id' => $user->id,
-            'channel' => NotificationChannel::Mail,
-            'template' => 'otp_'.$purpose->value,
-            'status' => NotificationStatus::Queued,
-            'payload' => ['to' => $user->email],
-        ]);
+        $this->notifier->send($user, new OtpCodeMail($code, $purpose), 'otp_'.$purpose->value);
     }
 }

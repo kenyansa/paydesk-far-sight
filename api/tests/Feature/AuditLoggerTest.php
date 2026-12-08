@@ -50,3 +50,10 @@ it('stays append-only', function () {
     expect(fn () => $log->update(['action' => 'tampered']))->toThrow(LogicException::class);
     expect(AuditLog::count())->toBe(1);
 });
+
+it('records system steps without an actor even when a user is signed in', function () {
+    Sanctum::actingAs(User::factory()->create(), ['merchant']);
+
+    expect(app(AuditLogger::class)->log('kyc.under_review', system: true)->actor_id)->toBeNull()
+        ->and(app(AuditLogger::class)->log('merchant.updated')->actor_id)->not->toBeNull();
+});
