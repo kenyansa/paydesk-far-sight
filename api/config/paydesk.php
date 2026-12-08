@@ -12,6 +12,14 @@ return [
         'signed_url_ttl_minutes' => (int) env('KYC_SIGNED_URL_TTL_MINUTES', 5),
     ],
 
+    'auth' => [
+        // One-time passwords: 6 digits, hashed, short-lived, limited attempts (CLAUDE.md).
+        'otp_ttl_minutes' => (int) env('OTP_TTL_MINUTES', 5),
+        'otp_max_attempts' => (int) env('OTP_MAX_ATTEMPTS', 5),
+        // Lifetime of the Sanctum token issued after a successful OTP check.
+        'token_ttl_minutes' => (int) env('AUTH_TOKEN_TTL_MINUTES', 720),
+    ],
+
     // Origin of the React web portal (CORS, links in emails).
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
 

@@ -37,7 +37,9 @@ return [
     |
     */
 
-    'guard' => ['web'],
+    // PayDesk is bearer-token only (web and mobile). No session guard, so every
+    // request carries a real token whose abilities EnsureRole can check.
+    'guard' => [],
 
     /*
     |--------------------------------------------------------------------------
