@@ -53,6 +53,10 @@ return [
         // Empty list = allowlist disabled (the URL secret is always checked).
         'allowed_ips' => array_filter(array_map('trim', explode(',', (string) env('MPESA_ALLOWED_IPS', '')))),
         'stk_expiry_seconds' => (int) env('MPESA_STK_EXPIRY_SECONDS', 120),
+        // HTTP timeout for Daraja calls.
+        'timeout_seconds' => (int) env('MPESA_TIMEOUT_SECONDS', 15),
+        // If STK Query itself keeps failing, a payment stays pending this long past expiry before timing out.
+        'sweep_error_grace_seconds' => (int) env('MPESA_SWEEP_ERROR_GRACE_SECONDS', 300),
         // Bind FakeMpesaClient instead of the real Daraja client (tests, offline demos).
         'fake' => (bool) env('MPESA_FAKE', false),
     ],
