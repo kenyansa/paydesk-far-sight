@@ -1,0 +1,36 @@
+# Secrets: never commit. Keep .env.example files up to date instead.
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+/api/vendor/
+
+# Build output and caches
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.eslintcache
+
+# Laravel runtime files
+/api/storage/*.key
+/api/storage/app/private/
+/api/storage/logs/
+/api/bootstrap/cache/*.php
+/api/.phpunit.result.cache
+/api/.phpunit.cache/
+
+# Expo / React Native
+/mobile/.expo/
+/mobile/ios/
+/mobile/android/
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log

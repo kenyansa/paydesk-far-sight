@@ -1,0 +1,8 @@
+node_modules
+dist
+build
+coverage
+api
+mobile/.expo
+package-lock.json
+*.docx
