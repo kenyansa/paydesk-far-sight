@@ -77,9 +77,9 @@ class KycReviewService
             if ($notApproved !== []) {
                 $errors = [];
                 foreach ($notApproved as $type) {
-                    $errors[$type->value] = ['Approve this document first.'];
+                    $errors[$type->value] = [__('Approve this document first.')];
                 }
-                throw new ApiException('Approve every required document before approving the merchant.', 'kyc_documents_not_approved', 422, $errors);
+                throw new ApiException(__('Approve every required document before approving the merchant.'), 'kyc_documents_not_approved', 422, $errors);
             }
 
             $this->states->transition($merchant, MerchantStatus::Active, $admin, [
@@ -134,7 +134,7 @@ class KycReviewService
     {
         if ($merchant->status !== MerchantStatus::UnderReview) {
             throw new ApiException(
-                "KYC decisions need the merchant to be under review (it is {$merchant->status->value}).",
+                __('KYC decisions need the merchant to be under review (it is :status).', ['status' => __('statuses.merchant.'.$merchant->status->value)]),
                 'merchant_not_under_review',
                 409,
             );

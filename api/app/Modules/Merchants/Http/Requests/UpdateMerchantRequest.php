@@ -36,6 +36,6 @@ class UpdateMerchantRequest extends FormRequest
 
     public function messages(): array
     {
-        return ['kra_pin.regex' => 'Use the KRA PIN format, e.g. P051234567X.'];
+        return ['kra_pin.regex' => __('Use the KRA PIN format, e.g. P051234567X.')];
     }
 }

@@ -17,6 +17,6 @@ class VerifyOtpRequest extends FormRequest
 
     public function messages(): array
     {
-        return ['code.regex' => 'Enter the 6-digit code.'];
+        return ['code.regex' => __('Enter the 6-digit code.')];
     }
 }

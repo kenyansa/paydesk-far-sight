@@ -84,7 +84,7 @@ class ReconciliationService
             ], actor: $admin, system: $admin === null);
             report($e);
 
-            throw new ApiException('The reconciliation run failed. Try again.', 'reconciliation_failed', 500);
+            throw new ApiException(__('The reconciliation run failed. Try again.'), 'reconciliation_failed', 500);
         }
 
         $this->audit->log('reconciliation.run', $run, after: [
@@ -104,7 +104,7 @@ class ReconciliationService
             $locked = ReconciliationItem::query()->lockForUpdate()->findOrFail($item->id);
 
             if ($locked->resolved_at !== null) {
-                throw new ApiException('This item is already resolved.', 'already_resolved', 409);
+                throw new ApiException(__('This item is already resolved.'), 'already_resolved', 409);
             }
 
             $locked->forceFill([

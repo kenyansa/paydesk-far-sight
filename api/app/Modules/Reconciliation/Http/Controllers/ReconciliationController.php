@@ -40,12 +40,15 @@ class ReconciliationController extends Controller
         $data = $request->validate([
             'from' => ['required', 'date_format:Y-m-d', 'before_or_equal:'.$today],
             'to' => ['required', 'date_format:Y-m-d', 'after_or_equal:from', 'before_or_equal:'.$today],
-        ], ['from.before_or_equal' => 'The range cannot start in the future.', 'to.before_or_equal' => 'The range cannot end in the future.']);
+        ], [
+            'from.before_or_equal' => __('The range cannot start in the future.'),
+            'to.before_or_equal' => __('The range cannot end in the future.'),
+        ]);
 
         $maxDays = (int) config('paydesk.reconciliation.max_range_days');
         $days = CarbonImmutable::parse($data['from'])->diffInDays(CarbonImmutable::parse($data['to'])) + 1;
         if ($days > $maxDays) {
-            throw ValidationException::withMessages(['to' => ["A run can cover at most {$maxDays} days."]]);
+            throw ValidationException::withMessages(['to' => [__('A run can cover at most :days days.', ['days' => $maxDays])]]);
         }
 
         $run = $this->reconciliation->run($data['from'], $data['to'], $request->user());

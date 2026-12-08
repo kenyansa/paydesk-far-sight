@@ -55,9 +55,9 @@ class PayerController extends Controller
             'description' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $merchant = Merchant::find($data['merchant_id']) ?? throw new ApiException('Merchant not found.', 'not_found', 404);
+        $merchant = Merchant::find($data['merchant_id']) ?? throw new ApiException(__('Merchant not found.'), 'not_found', 404);
         if (! $merchant->isActive()) {
-            throw new ApiException('This merchant cannot accept payments right now.', 'merchant_not_active', 403);
+            throw new ApiException(__('This merchant cannot accept payments right now.'), 'merchant_not_active', 403);
         }
 
         /** @var User $payer */

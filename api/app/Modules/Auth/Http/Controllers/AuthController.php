@@ -76,7 +76,7 @@ class AuthController extends Controller
                 'reason' => $user === null ? 'unknown_email' : 'invalid_password',
             ], actor: $user);
 
-            throw new ApiException('Incorrect email or password.', 'invalid_credentials', 401);
+            throw new ApiException(__('Incorrect email or password.'), 'invalid_credentials', 401);
         }
 
         $purpose = $user->email_verified_at === null ? OtpPurpose::EmailVerify : OtpPurpose::Login;

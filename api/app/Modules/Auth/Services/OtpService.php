@@ -70,15 +70,15 @@ class OtpService
                 ->first();
 
             if ($challenge === null || $challenge->consumed_at !== null) {
-                return new ApiException('This code is no longer valid. Request a new one.', 'otp_invalid_challenge', 422);
+                return new ApiException(__('This code is no longer valid. Request a new one.'), 'otp_invalid_challenge', 422);
             }
 
             if ($challenge->expires_at->isPast()) {
-                return new ApiException('This code has expired. Request a new one.', 'otp_expired', 422);
+                return new ApiException(__('This code has expired. Request a new one.'), 'otp_expired', 422);
             }
 
             if ($challenge->attempts >= $maxAttempts) {
-                return new ApiException('Too many wrong codes. Request a new one.', 'otp_locked', 429);
+                return new ApiException(__('Too many wrong codes. Request a new one.'), 'otp_locked', 429);
             }
 
             if (! Hash::check($code, $challenge->code_hash)) {
@@ -86,8 +86,8 @@ class OtpService
                 $left = $maxAttempts - $challenge->attempts;
 
                 return $left > 0
-                    ? new ApiException("Incorrect code. {$left} attempt(s) left.", 'otp_invalid', 422)
-                    : new ApiException('Too many wrong codes. Request a new one.', 'otp_locked', 429);
+                    ? new ApiException(trans_choice('{1} Incorrect code. :count attempt left.|[2,*] Incorrect code. :count attempts left.', $left), 'otp_invalid', 422)
+                    : new ApiException(__('Too many wrong codes. Request a new one.'), 'otp_locked', 429);
             }
 
             $challenge->forceFill(['consumed_at' => now()])->save();
@@ -115,7 +115,7 @@ class OtpService
             ->first();
 
         if ($challenge === null) {
-            throw new ApiException('This code is no longer valid. Sign in again.', 'otp_invalid_challenge', 422);
+            throw new ApiException(__('This code is no longer valid. Sign in again.'), 'otp_invalid_challenge', 422);
         }
 
         return $this->issue($challenge->user, $challenge->purpose);

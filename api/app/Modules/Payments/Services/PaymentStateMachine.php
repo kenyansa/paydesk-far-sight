@@ -105,7 +105,7 @@ class PaymentStateMachine
             $from = $locked->status;
 
             if (! self::canTransition($from, $to)) {
-                throw new ApiException("A payment cannot move from {$from->value} to {$to->value}.", 'invalid_transition', 409);
+                throw new ApiException(__('A payment cannot move from :from to :to.', ['from' => $from->value, 'to' => $to->value]), 'invalid_transition', 409);
             }
 
             $locked->forceFill(['status' => $to, ...$attributes])->save();

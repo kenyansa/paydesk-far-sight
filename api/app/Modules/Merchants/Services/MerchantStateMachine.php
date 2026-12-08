@@ -73,7 +73,7 @@ class MerchantStateMachine
 
             if (! self::canTransition($from, $to)) {
                 throw new ApiException(
-                    "A merchant cannot move from {$from->value} to {$to->value}.",
+                    __('A merchant cannot move from :from to :to.', ['from' => $from->value, 'to' => $to->value]),
                     'invalid_transition',
                     409,
                 );

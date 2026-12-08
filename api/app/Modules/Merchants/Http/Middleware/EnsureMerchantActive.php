@@ -22,7 +22,7 @@ class EnsureMerchantActive
 
         if ($merchant === null || ! $merchant->isActive()) {
             throw new ApiException(
-                'Your merchant account is not active yet. Payments unlock once KYC is approved.',
+                __('Your merchant account is not active yet. Payments unlock once KYC is approved.'),
                 'merchant_not_active',
                 403,
             );

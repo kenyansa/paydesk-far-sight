@@ -22,13 +22,13 @@ class EnsureRole
         $user = $request->user();
 
         if (! $user instanceof User) {
-            throw new ApiException('Unauthenticated.', 'unauthenticated', 401);
+            throw new ApiException(__('Unauthenticated.'), 'unauthenticated', 401);
         }
 
         $role = $user->role->value;
 
         if (! in_array($role, $roles, true) || ! $user->tokenCan($role)) {
-            throw new ApiException('Your account cannot access this resource.', 'forbidden_role', 403);
+            throw new ApiException(__('Your account cannot access this resource.'), 'forbidden_role', 403);
         }
 
         return $next($request);

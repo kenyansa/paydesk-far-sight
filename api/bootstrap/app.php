@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\SetLocaleFromRequest;
 use App\Modules\Auth\Http\Middleware\EnsureRole;
 use App\Modules\Merchants\Http\Middleware\EnsureMerchantActive;
 use App\Modules\Payments\Http\Middleware\RequireIdempotencyKey;
@@ -24,6 +25,9 @@ return Application::configure(basePath: dirname(__DIR__))
         __DIR__.'/../app/Modules/Reconciliation/Console',
     ])
     ->withMiddleware(function (Middleware $middleware): void {
+        // First on every API route, so even auth and rate-limit errors follow Accept-Language.
+        $middleware->api(prepend: [SetLocaleFromRequest::class]);
+
         $middleware->alias([
             // ->middleware('role:merchant') or 'role:merchant,admin'
             'role' => EnsureRole::class,

@@ -26,6 +26,6 @@ class CreatePaymentRequest extends FormRequest
 
     public function messages(): array
     {
-        return ['payer_phone.regex' => 'Use the format 2547XXXXXXXX.'];
+        return ['payer_phone.regex' => __('Use the format 2547XXXXXXXX.')];
     }
 }

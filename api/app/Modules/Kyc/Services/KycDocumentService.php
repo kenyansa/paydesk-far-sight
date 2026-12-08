@@ -40,8 +40,8 @@ class KycDocumentService
         $this->assertEditable($merchant);
 
         if (! KycRequirements::isRequired($merchant->type, $type)) {
-            throw new ApiException('Validation failed', 'validation_error', 422, [
-                'doc_type' => ["A {$merchant->type->value} merchant does not upload {$type->value}."],
+            throw new ApiException(__('Validation failed'), 'validation_error', 422, [
+                'doc_type' => [__('This document is not needed for this type of merchant.')],
             ]);
         }
 
@@ -57,7 +57,7 @@ class KycDocumentService
 
                 $existing = $locked->kycDocuments()->where('doc_type', $type)->first();
                 if ($existing?->status === KycDocumentStatus::Approved) {
-                    throw new ApiException('This document is already approved and cannot be replaced.', 'document_locked', 409);
+                    throw new ApiException(__('This document is already approved and cannot be replaced.'), 'document_locked', 409);
                 }
                 $existing?->delete();
 
@@ -98,7 +98,7 @@ class KycDocumentService
             $this->assertEditable($locked);
 
             if ($document->status === KycDocumentStatus::Approved) {
-                throw new ApiException('Approved documents cannot be deleted.', 'document_locked', 409);
+                throw new ApiException(__('Approved documents cannot be deleted.'), 'document_locked', 409);
             }
 
             $document->delete();
@@ -124,7 +124,7 @@ class KycDocumentService
 
             $problems = $this->missingOrRejected($locked);
             if ($problems !== []) {
-                throw new ApiException('Upload every required document before submitting.', 'kyc_incomplete', 422, $problems);
+                throw new ApiException(__('Upload every required document before submitting.'), 'kyc_incomplete', 422, $problems);
             }
 
             $this->states->transition($merchant, MerchantStatus::Submitted, $actor, [
@@ -151,9 +151,9 @@ class KycDocumentService
             $document = $documents->get($type->value);
 
             if ($document === null) {
-                $problems[$type->value] = ['This document is required.'];
+                $problems[$type->value] = [__('This document is required.')];
             } elseif ($document->status === KycDocumentStatus::Rejected) {
-                $problems[$type->value] = ['This document was rejected. Upload a new one.'];
+                $problems[$type->value] = [__('This document was rejected. Upload a new one.')];
             }
         }
 
@@ -170,7 +170,7 @@ class KycDocumentService
     {
         if (! self::isEditable($merchant)) {
             throw new ApiException(
-                "KYC documents cannot be changed while the merchant is {$merchant->status->value}.",
+                __('KYC documents cannot be changed while the merchant is :status.', ['status' => __('statuses.merchant.'.$merchant->status->value)]),
                 'merchant_not_editable',
                 409,
             );

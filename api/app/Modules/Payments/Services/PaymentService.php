@@ -76,7 +76,7 @@ class PaymentService
     public function retry(Payment $original, string $idempotencyKey, User $actor): array
     {
         if (! in_array($original->status, [PaymentStatus::Failed, PaymentStatus::Timeout], true)) {
-            throw new ApiException('Only failed or timed-out payments can be retried.', 'payment_not_retryable', 409);
+            throw new ApiException(__('Only failed or timed-out payments can be retried.'), 'payment_not_retryable', 409);
         }
 
         return $this->create($original->merchant, [
@@ -100,7 +100,7 @@ class PaymentService
 
         if ($stored !== $data) {
             throw new ApiException(
-                'This Idempotency-Key was already used with a different request.',
+                __('This Idempotency-Key was already used with a different request.'),
                 'idempotency_conflict',
                 409,
             );

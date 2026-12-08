@@ -55,8 +55,8 @@ class RegisterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'phone.regex' => 'Use the format 2547XXXXXXXX.',
-            'kra_pin.regex' => 'Use the KRA PIN format, e.g. P051234567X.',
+            'phone.regex' => __('Use the format 2547XXXXXXXX.'),
+            'kra_pin.regex' => __('Use the KRA PIN format, e.g. P051234567X.'),
         ];
     }
 }

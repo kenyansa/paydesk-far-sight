@@ -19,10 +19,10 @@ class RequireIdempotencyKey
         $key = $request->header('Idempotency-Key');
 
         if (! is_string($key) || $key === '') {
-            throw new ApiException('The Idempotency-Key header is required.', 'idempotency_key_required', 400);
+            throw new ApiException(__('The Idempotency-Key header is required.'), 'idempotency_key_required', 400);
         }
         if (! preg_match('/^[\x21-\x7E]{1,200}$/', $key)) {
-            throw new ApiException('The Idempotency-Key header must be 1-200 visible ASCII characters.', 'idempotency_key_invalid', 400);
+            throw new ApiException(__('The Idempotency-Key header must be 1-200 visible ASCII characters.'), 'idempotency_key_invalid', 400);
         }
 
         return $next($request);

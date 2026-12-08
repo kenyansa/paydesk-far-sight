@@ -81,7 +81,7 @@ it('counts wrong codes and locks the challenge after 5 attempts', function () {
         $this->postJson('/api/v1/auth/verify-otp', ['challenge_id' => $challengeId, 'code' => $wrong])
             ->assertUnprocessable()
             ->assertJsonPath('code', 'otp_invalid')
-            ->assertJsonPath('message', "Incorrect code. {$left} attempt(s) left.");
+            ->assertJsonPath('message', $left === 1 ? 'Incorrect code. 1 attempt left.' : "Incorrect code. {$left} attempts left.");
     }
 
     $this->postJson('/api/v1/auth/verify-otp', ['challenge_id' => $challengeId, 'code' => $wrong])

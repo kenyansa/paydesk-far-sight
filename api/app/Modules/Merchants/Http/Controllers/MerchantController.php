@@ -38,7 +38,7 @@ class MerchantController extends Controller
 
         if (! KycDocumentService::isEditable($merchant)) {
             throw new ApiException(
-                "Business details cannot be changed while the merchant is {$merchant->status->value}.",
+                __('Business details cannot be changed while the merchant is :status.', ['status' => __('statuses.merchant.'.$merchant->status->value)]),
                 'merchant_not_editable',
                 409,
             );
@@ -62,6 +62,6 @@ class MerchantController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        return $user->merchant ?? throw new ApiException('No merchant profile for this account.', 'not_found', 404);
+        return $user->merchant ?? throw new ApiException(__('No merchant profile for this account.'), 'not_found', 404);
     }
 }
