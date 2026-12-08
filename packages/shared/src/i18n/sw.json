@@ -1,1 +1,495 @@
-{}
+{
+  "app": {
+    "name": "PayDesk",
+    "tagline": "Pokea malipo ya M-Pesa kwa uhakika",
+    "skipToContent": "Ruka hadi maudhui",
+    "loading": "Inapakia…",
+    "offline": "Huna mtandao. Mabadiliko hayatahifadhiwa hadi mtandao urudi.",
+    "currency": "KES"
+  },
+  "common": {
+    "retry": "Jaribu tena",
+    "cancel": "Ghairi",
+    "close": "Funga",
+    "save": "Hifadhi",
+    "saving": "Inahifadhi…",
+    "back": "Rudi",
+    "next": "Endelea",
+    "continue": "Endelea",
+    "edit": "Hariri",
+    "delete": "Futa",
+    "view": "Tazama",
+    "open": "Fungua",
+    "search": "Tafuta",
+    "all": "Zote",
+    "none": "Hakuna",
+    "yes": "Ndiyo",
+    "no": "Hapana",
+    "reason": "Sababu",
+    "previous": "Iliyotangulia",
+    "pageOf": "Ukurasa {{page}} kati ya {{total}}",
+    "results_one": "Tokeo {{count}}",
+    "results_other": "Matokeo {{count}}",
+    "showTable": "Onyesha kama jedwali",
+    "showChart": "Onyesha kama chati",
+    "notAvailable": "—",
+    "reasonRequired": "Tafadhali andika maelezo mafupi.",
+    "reasonTooLong": "Usizidi herufi 1,000."
+  },
+  "errors": {
+    "title": "Hitilafu imetokea",
+    "generic": "Hitilafu imetokea. Tafadhali jaribu tena.",
+    "network": "Imeshindikana kufikia PayDesk. Angalia mtandao wako kisha ujaribu tena.",
+    "boundary": "Ukurasa huu umepata hitilafu isiyotarajiwa.",
+    "reload": "Pakia ukurasa upya",
+    "notFound": "Ukurasa haupatikani",
+    "notFoundBody": "Ukurasa unaoutafuta haupo.",
+    "goHome": "Nenda mwanzo",
+    "tooManyRequests": "Majaribio mengi mno. Subiri dakika moja kisha ujaribu tena."
+  },
+  "nav": {
+    "dashboard": "Dashibodi",
+    "transactions": "Miamala",
+    "onboarding": "Usajili",
+    "settings": "Mipangilio",
+    "kycQueue": "Foleni ya KYC",
+    "allTransactions": "Miamala yote",
+    "openMenu": "Fungua menyu",
+    "mainNavigation": "Menyu kuu",
+    "userMenu": "Menyu ya mtumiaji",
+    "signOut": "Ondoka",
+    "language": "Lugha",
+    "ledger": "Leja",
+    "reconciliation": "Upatanisho",
+    "auditLog": "Kumbukumbu za ukaguzi"
+  },
+  "roles": {
+    "merchant": "Mfanyabiashara",
+    "admin": "Msimamizi",
+    "payer": "Mlipaji"
+  },
+  "merchantType": {
+    "private": "Biashara binafsi",
+    "government": "Taasisi ya serikali"
+  },
+  "landing": {
+    "title": "Pokea malipo ya M-Pesa kwa dakika chache",
+    "subtitle": "Sajili biashara yako, kamilisha KYC mara moja, kisha tuma maombi ya malipo ya STK Push ambayo wateja wako huidhinisha kwa PIN yao.",
+    "choosePath": "Unajisajili kama nani?",
+    "privateTitle": "Biashara binafsi",
+    "privateBody": "Maduka, shule, zahanati na biashara nyingine zilizosajiliwa. Utahitaji cheti cha usajili wa biashara, KRA PIN na kitambulisho.",
+    "governmentTitle": "Taasisi ya serikali",
+    "governmentBody": "Ofisi za serikali za kaunti na serikali ya kitaifa. Utahitaji barua ya idhini, kitambulisho cha taasisi na kitambulisho cha afisa.",
+    "start": "Anza usajili",
+    "haveAccount": "Tayari umesajiliwa?",
+    "logIn": "Ingia"
+  },
+  "auth": {
+    "email": "Barua pepe",
+    "password": "Nenosiri",
+    "name": "Jina kamili",
+    "phone": "Nambari ya simu ya M-Pesa",
+    "phoneHint": "Muundo 2547XXXXXXXX",
+    "passwordHint": "Angalau herufi 8, ikiwa na herufi moja na nambari moja",
+    "login": {
+      "title": "Ingia",
+      "subtitle": "Weka barua pepe na nenosiri lako. Tutakutumia msimbo wa tarakimu 6 kwa barua pepe.",
+      "submit": "Endelea",
+      "submitting": "Inakagua…",
+      "noAccount": "Mgeni kwenye PayDesk?",
+      "register": "Fungua akaunti"
+    },
+    "otp": {
+      "title": "Weka msimbo wako",
+      "sentTo": "Tumetuma msimbo wa tarakimu 6 kwa {{email}}. Utaisha muda baada ya dakika 5.",
+      "label": "Msimbo wa tarakimu 6",
+      "submit": "Thibitisha",
+      "submitting": "Inathibitisha…",
+      "resend": "Tuma msimbo tena",
+      "resendIn": "Tuma msimbo tena baada ya sekunde {{seconds}}",
+      "resent": "Tumekutumia msimbo mpya.",
+      "useDifferentAccount": "Tumia akaunti nyingine"
+    },
+    "verifyEmail": {
+      "title": "Thibitisha barua pepe yako",
+      "subtitle": "Weka msimbo tuliotuma kwa {{email}} ili kuthibitisha anwani yako.",
+      "subtitleNoEmail": "Weka msimbo tuliokutumia kwa barua pepe ili kuthibitisha anwani yako.",
+      "success": "Barua pepe imethibitishwa. Sasa unaweza kuingia.",
+      "missing": "Kiungo hiki cha uthibitisho kimeisha muda. Ingia ili upate msimbo mpya.",
+      "goToLogin": "Nenda kuingia"
+    },
+    "register": {
+      "title": "Fungua akaunti yako",
+      "stepAccount": "Akaunti",
+      "stepBusiness": "Maelezo ya biashara",
+      "stepOf": "Hatua {{step}} kati ya {{total}}",
+      "submit": "Fungua akaunti",
+      "submitting": "Inafungua akaunti…",
+      "haveAccount": "Tayari una akaunti?",
+      "businessName": "Jina la biashara",
+      "entityName": "Jina la taasisi",
+      "registrationNo": "Nambari ya usajili wa biashara",
+      "kraPin": "KRA PIN",
+      "kraPinHint": "Kwa mfano P051234567X",
+      "entityCode": "Msimbo wa taasisi",
+      "department": "Idara",
+      "officerName": "Jina kamili la afisa"
+    },
+    "signedOut": "Umetoka.",
+    "sessionExpired": "Muda wa kipindi chako umeisha. Tafadhali ingia tena.",
+    "payerOnWeb": {
+      "title": "Tumia programu ya simu ya PayDesk",
+      "body": "Akaunti za walipaji hulipa wafanyabiashara kupitia programu ya simu ya PayDesk. Tovuti hii ni ya wafanyabiashara na wasimamizi."
+    }
+  },
+  "status": {
+    "payment": {
+      "initiated": "Imeanzishwa",
+      "pending": "Inasubiri",
+      "success": "Imelipwa",
+      "failed": "Imeshindwa",
+      "cancelled": "Imeghairiwa",
+      "timeout": "Muda umeisha",
+      "reversed": "Imerejeshwa"
+    },
+    "merchant": {
+      "draft": "Rasimu",
+      "submitted": "Imewasilishwa",
+      "under_review": "Inakaguliwa",
+      "active": "Inatumika",
+      "rejected": "Inahitaji marekebisho",
+      "suspended": "Imesimamishwa"
+    },
+    "kyc": {
+      "pending": "Inasubiri ukaguzi",
+      "approved": "Imeidhinishwa",
+      "rejected": "Imekataliwa"
+    },
+    "reconciliation": {
+      "running": "Inaendelea",
+      "completed": "Imekamilika",
+      "failed": "Imeshindwa"
+    }
+  },
+  "kyc": {
+    "docType": {
+      "business_cert": "Cheti cha usajili wa biashara",
+      "kra_pin": "Cheti cha KRA PIN",
+      "national_id": "Kitambulisho cha taifa",
+      "auth_letter": "Barua ya idhini",
+      "entity_id": "Kitambulisho cha taasisi"
+    },
+    "docHint": {
+      "business_cert": "Cheti kilichotolewa na Huduma ya Usajili wa Biashara.",
+      "kra_pin": "Cheti cha KRA PIN cha biashara yako.",
+      "national_id": "Kitambulisho cha taifa cha mmiliki au afisa (pande zote mbili).",
+      "auth_letter": "Barua iliyotiwa sahihi inayomruhusu afisa huyu kupokea malipo.",
+      "entity_id": "Kitambulisho rasmi cha taasisi ya serikali."
+    },
+    "fileRules": "PDF, JPG au PNG, hadi MB {{size}}",
+    "upload": "Pakia",
+    "uploading": "Inapakia…",
+    "replace": "Badilisha",
+    "uploaded": "Hati imepakiwa.",
+    "deleted": "Hati imeondolewa.",
+    "deleteConfirm": "Ondoa hati hii?",
+    "fileTooLarge": "Faili hili ni kubwa kuliko MB {{size}}.",
+    "fileWrongType": "Pakia faili la PDF, JPG au PNG.",
+    "verificationNote": "Ukaguzi wa kiotomatiki",
+    "rejectReason": "Sababu ya kukataliwa"
+  },
+  "onboarding": {
+    "title": "Weka akaunti yako tayari",
+    "subtitle": "Pakia hati zako kisha uziwasilishe kwa ukaguzi. Malipo yatafunguliwa msimamizi atakapoidhinisha KYC yako.",
+    "progress": "Hati {{done}} kati ya {{total}} zimepakiwa",
+    "documents": "Hati",
+    "details": "Maelezo ya biashara",
+    "detailsSaved": "Maelezo yamehifadhiwa.",
+    "rejectedTitle": "Ombi lako linahitaji marekebisho",
+    "rejectedBody": "Rekebisha mambo yaliyo hapa chini, kisha uwasilishe tena.",
+    "submit": "Wasilisha kwa ukaguzi",
+    "submitting": "Inawasilisha…",
+    "submitHint": "Pakia kila hati ili uweze kuwasilisha.",
+    "submitted": "Imewasilishwa kwa ukaguzi."
+  },
+  "review": {
+    "title": "Ombi lako linakaguliwa",
+    "body": "Asante, {{name}}. Tunakagua hati zako. Utapokea barua pepe uamuzi utakapotolewa, kwa kawaida ndani ya siku moja ya kazi.",
+    "stepSubmitted": "Hati zimewasilishwa",
+    "stepChecks": "Ukaguzi wa kiotomatiki",
+    "stepDecision": "Uamuzi wa msimamizi",
+    "noPayments": "Maombi ya malipo yatafunguliwa akaunti yako itakapoidhinishwa.",
+    "suspendedTitle": "Akaunti yako imesimamishwa",
+    "suspendedBody": "{{name}} haiwezi kupokea malipo kwa sasa. Wasiliana na usaidizi wa PayDesk kwa msaada."
+  },
+  "dashboard": {
+    "title": "Dashibodi",
+    "today": "Makusanyo ya leo",
+    "successRate": "Kiwango cha mafanikio",
+    "successRateHint": "Siku 30 zilizopita",
+    "pending": "Yanayosubiri",
+    "pendingHint": "Yanamsubiri mlipaji",
+    "failed": "Yaliyoshindwa",
+    "failedHint": "Siku 30 zilizopita",
+    "last7": "{{amount}} katika siku 7 zilizopita",
+    "chartTitle": "Makusanyo, siku 14 zilizopita",
+    "chartDescription": "Malipo ya M-Pesa yaliyofanikiwa kwa siku (KES)",
+    "chartDate": "Tarehe",
+    "chartAmount": "Yaliyokusanywa (KES)",
+    "chartCount": "Malipo",
+    "recent": "Miamala ya hivi karibuni",
+    "viewAll": "Tazama yote",
+    "empty": "Bado hakuna malipo. Tuma ombi lako la kwanza la malipo."
+  },
+  "payments": {
+    "new": "Malipo mapya",
+    "newTitle": "Omba malipo",
+    "newDescription": "Mlipaji anapokea ombi la M-Pesa kwenye simu yake na kuthibitisha kwa PIN yake.",
+    "amount": "Kiasi (KES)",
+    "payerPhone": "Simu ya mlipaji",
+    "reference": "Kumbukumbu",
+    "referenceHint": "Kumbukumbu yako mwenyewe, k.m. nambari ya ankara",
+    "description": "Maelezo (si lazima)",
+    "send": "Tuma ombi la malipo",
+    "sending": "Inatuma…",
+    "waiting": "Tunamsubiri mlipaji aweke PIN yake…",
+    "sendingPush": "Inatuma ombi la M-Pesa…",
+    "expiresIn": "Ombi litaisha muda baada ya {{time}}",
+    "received": "Malipo yamepokelewa",
+    "receipt": "Risiti ya M-Pesa {{receipt}}",
+    "failedTitle": "Malipo hayakukamilika",
+    "retry": "Tuma tena",
+    "another": "Malipo mapya",
+    "table": {
+      "date": "Tarehe",
+      "reference": "Kumbukumbu",
+      "phone": "Simu",
+      "amount": "Kiasi",
+      "status": "Hali",
+      "receipt": "Risiti",
+      "merchant": "Mfanyabiashara"
+    },
+    "filters": {
+      "search": "Tafuta kumbukumbu, simu au risiti",
+      "status": "Hali",
+      "from": "Kuanzia",
+      "to": "Hadi",
+      "clear": "Futa vichujio"
+    },
+    "empty": "Hakuna malipo yanayolingana na vichujio hivi.",
+    "detail": {
+      "title": "Malipo {{reference}}",
+      "timeline": "Mfuatano wa matukio",
+      "failureReason": "Sababu",
+      "paidAt": "Yamelipwa",
+      "createdAt": "Yameundwa",
+      "checkoutId": "Ombi la malipo",
+      "description": "Maelezo"
+    },
+    "source": {
+      "api": "PayDesk",
+      "callback": "Taarifa ya M-Pesa",
+      "sweeper": "Ukaguzi wa hali",
+      "admin": "Msimamizi"
+    },
+    "export": "Pakua CSV",
+    "exporting": "Inapakua…",
+    "exported": "CSV imepakuliwa.",
+    "reverse": {
+      "action": "Rejesha malipo",
+      "title": "Rejesha {{reference}}",
+      "body": "Malipo yatawekwa kama yamerejeshwa na KES {{amount}} itatolewa kwenye salio la mfanyabiashara. Mfanyabiashara atatumiwa sababu kwa barua pepe. Hatua hii haiwezi kutenduliwa.",
+      "confirm": "Rejesha malipo",
+      "done": "Malipo yamerejeshwa na mfanyabiashara amearifiwa."
+    }
+  },
+  "admin": {
+    "queue": {
+      "title": "Foleni ya KYC",
+      "subtitle": "Wafanyabiashara wanaosubiri uamuzi wa KYC, waliotangulia kwanza.",
+      "business": "Biashara",
+      "type": "Aina",
+      "owner": "Mmiliki",
+      "submitted": "Imewasilishwa",
+      "documents": "Hati",
+      "status": "Hali",
+      "empty": "Hakuna cha kukagua. Kazi nzuri."
+    },
+    "merchant": {
+      "back": "Rudi kwenye foleni",
+      "owner": "Mmiliki",
+      "details": "Maelezo ya biashara",
+      "documents": "Hati",
+      "preview": "Hakiki",
+      "openNewTab": "Fungua kwenye kichupo kipya",
+      "approveDoc": "Idhinisha",
+      "rejectDoc": "Kataa",
+      "rejectDocTitle": "Kataa {{doc}}",
+      "rejectDocBody": "Mfanyabiashara ataona sababu hii na anaweza kupakia faili jipya.",
+      "approve": "Idhinisha mfanyabiashara",
+      "approveHint": "Idhinisha kila hati kwanza.",
+      "reject": "Kataa ombi",
+      "rejectTitle": "Kataa ombi hili",
+      "rejectBody": "Mfanyabiashara atatumiwa sababu hii kwa barua pepe na anaweza kurekebisha na kuwasilisha tena.",
+      "suspend": "Simamisha mfanyabiashara",
+      "suspendTitle": "Simamisha {{name}}",
+      "suspendBody": "Mfanyabiashara ataacha kupokea malipo mara moja. Hatua hii haiwezi kutenduliwa kutoka kwenye tovuti.",
+      "decisions": "Uamuzi",
+      "approved": "Mfanyabiashara ameidhinishwa na kuarifiwa.",
+      "rejected": "Ombi limekataliwa na mfanyabiashara amearifiwa.",
+      "suspended": "Mfanyabiashara amesimamishwa.",
+      "docDecided": "Uamuzi umehifadhiwa.",
+      "noDocument": "Haijapakiwa",
+      "notUnderReview": "Maamuzi yanapatikana mfanyabiashara anapokaguliwa."
+    },
+    "transactions": {
+      "title": "Miamala yote",
+      "subtitle": "Kila malipo ya wafanyabiashara wote."
+    }
+  },
+  "settings": {
+    "title": "Mipangilio",
+    "language": "Lugha",
+    "languageHint": "Inatumika kwenye tovuti na kwenye barua pepe tunazokutumia.",
+    "languageSaved": "Lugha imebadilishwa.",
+    "profile": "Wasifu",
+    "business": "Biashara"
+  },
+  "languages": {
+    "en": "English",
+    "sw": "Kiswahili"
+  },
+  "ledger": {
+    "title": "Leja",
+    "subtitle": "Kila salio lililoingia na kila malipo yaliyorejeshwa kwenye akaunti yako. Malipo kwa benki yanaonyeshwa kama salio tu.",
+    "balance": "Salio",
+    "balanceHint": "Linapatikana kwa kulipwa",
+    "credits": "Yaliyoingia",
+    "reversals": "Yaliyorejeshwa",
+    "count_one": "Ingizo {{count}}",
+    "count_other": "Maingizo {{count}}",
+    "table": {
+      "date": "Tarehe",
+      "type": "Aina",
+      "reference": "Malipo",
+      "receipt": "Risiti",
+      "amount": "Kiasi",
+      "balance": "Salio baadaye"
+    },
+    "type": {
+      "credit": "Imeingia",
+      "reversal": "Imerejeshwa"
+    },
+    "empty": "Bado hakuna maingizo kwenye leja. Malipo yaliyofanikiwa yataonekana hapa."
+  },
+  "reconciliation": {
+    "title": "Upatanisho",
+    "subtitle": "Linganisha malipo na leja dhidi ya taarifa za M-Pesa. Upatanisho huripoti tu; haubadilishi malipo kamwe.",
+    "runTitle": "Upatanisho mpya",
+    "from": "Kuanzia",
+    "to": "Hadi",
+    "run": "Endesha upatanisho",
+    "running": "Inaendelea…",
+    "runDone": "Upatanisho umekamilika: tofauti {{count}}.",
+    "history": "Upatanisho uliopita",
+    "nightly": "Upatanisho wa usiku",
+    "range": "{{from}} hadi {{to}}",
+    "checked": "Malipo yaliyokaguliwa",
+    "matched": "Yanayolingana",
+    "mismatches": "Tofauti",
+    "open": "Wazi",
+    "runBy": "Imeendeshwa na",
+    "emptyHistory": "Bado hakuna upatanisho. Chagua kipindi cha tarehe kisha uendeshe.",
+    "detailTitle": "Upatanisho #{{id}}",
+    "back": "Rudi kwenye upatanisho",
+    "filterOpen": "Wazi",
+    "filterResolved": "Zimeshughulikiwa",
+    "filterAll": "Zote",
+    "noItems": "Hakuna tofauti hapa. Kila kitu kinalingana.",
+    "table": {
+      "type": "Aina",
+      "payment": "Malipo",
+      "details": "Maelezo",
+      "status": "Hali"
+    },
+    "resolve": "Shughulikia",
+    "resolveTitle": "Shughulikia tofauti",
+    "resolveBody": "Eleza ulichogundua au ulichofanya. Maelezo haya yanahifadhiwa kwenye kumbukumbu za ukaguzi.",
+    "note": "Maelezo",
+    "resolved": "Imeshughulikiwa",
+    "resolvedBy": "Imeshughulikiwa na {{name}}",
+    "resolvedDone": "Imewekwa kama imeshughulikiwa.",
+    "noPayment": "Hakuna malipo yanayolingana",
+    "type": {
+      "callback_success_payment_not_success": "Imelipwa M-Pesa, si kwenye PayDesk",
+      "payment_success_no_callback": "Imelipwa, bila taarifa ya M-Pesa",
+      "amount_mismatch": "Kiasi kinatofautiana",
+      "duplicate_receipt": "Risiti imerudiwa",
+      "stuck_pending": "Imekwama ikisubiri"
+    },
+    "detail": {
+      "receipt": "Risiti {{receipt}}",
+      "paymentStatus": "Hali kwenye PayDesk: {{status}}",
+      "noMatchingPayment": "Ombi {{checkout}} halilingani na malipo yoyote",
+      "settledBy": "Imekamilishwa na: {{source}}",
+      "expectedActual": "{{source}}: ilitarajiwa KES {{expected}}, imepatikana {{actual}}",
+      "missing": "haipo",
+      "source": {
+        "callback": "Taarifa ya M-Pesa",
+        "ledger_credit": "Ingizo la leja",
+        "ledger_reversal": "Urejeshaji kwenye leja"
+      },
+      "heldBy": "Risiti tayari iko kwenye malipo #{{id}}",
+      "overdue": "Dakika {{minutes}} baada ya kuisha muda"
+    },
+    "dateRange": "Kipindi cha tarehe"
+  },
+  "audit": {
+    "title": "Kumbukumbu za ukaguzi",
+    "subtitle": "Kila kuingia, uamuzi wa KYC, mabadiliko ya malipo na hatua ya upatanisho. Huongezwa tu, haziwezi kubadilishwa.",
+    "action": "Kitendo",
+    "allActions": "Vitendo vyote",
+    "actor": "Mhusika",
+    "system": "Mfumo",
+    "entity": "Kipengele",
+    "when": "Lini",
+    "from": "Kuanzia",
+    "to": "Hadi",
+    "ip": "Anwani ya IP",
+    "changes": "Mabadiliko",
+    "before": "Kabla",
+    "after": "Baada",
+    "viewChanges": "Tazama mabadiliko",
+    "entityType": {
+      "user": "Mtumiaji",
+      "merchant": "Mfanyabiashara",
+      "kyc_document": "Hati ya KYC",
+      "payment": "Malipo",
+      "reconciliation_run": "Upatanisho",
+      "reconciliation_item": "Tofauti ya upatanisho"
+    },
+    "empty": "Hakuna kumbukumbu zinazolingana na vichujio hivi."
+  },
+  "validation": {
+    "required": "Sehemu hii inahitajika.",
+    "tooShort": "Tumia angalau herufi {{minimum}}.",
+    "tooLong": "Usizidi herufi {{maximum}}.",
+    "numberMin": "Weka angalau {{minimum}}.",
+    "numberMax": "Usizidi {{maximum}}.",
+    "number": "Weka nambari.",
+    "email": "Weka barua pepe sahihi.",
+    "invalid": "Thamani hii si sahihi.",
+    "choose": "Chagua mojawapo ya chaguo.",
+    "phoneFormat": "Tumia muundo 2547XXXXXXXX.",
+    "passwordLetter": "Weka angalau herufi moja.",
+    "passwordNumber": "Weka angalau nambari moja.",
+    "kraPinFormat": "Tumia muundo wa KRA PIN, k.m. P051234567X.",
+    "otpCode": "Weka msimbo wa tarakimu 6.",
+    "rejectReason": "Toa sababu ya kukataa.",
+    "pickDate": "Chagua tarehe.",
+    "dateOrder": "Tarehe ya mwisho iwe sawa au baada ya tarehe ya kuanza.",
+    "rangeTooLong": "Upatanisho mmoja hauwezi kuzidi siku 92.",
+    "noteRequired": "Andika maelezo.",
+    "wholeShillings": "Shilingi kamili tu."
+  }
+}

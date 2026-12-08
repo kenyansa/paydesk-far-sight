@@ -48,6 +48,11 @@ export class ApiError extends Error {
   }
 }
 
+/** The portal's current language (set on <html lang> by i18n), so API messages match it. */
+function uiLanguage(): string {
+  return typeof document !== 'undefined' && document.documentElement.lang === 'sw' ? 'sw' : 'en';
+}
+
 let unauthorizedHandler: (() => void) | null = null;
 
 /** Called by AuthProvider: what to do when the API says the token is no longer valid. */
@@ -78,7 +83,10 @@ export function buildUrl(path: string, query?: RequestOptions['query']): string 
 export async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { method = 'GET', body, query, idempotencyKey, signal } = options;
   const token = tokenStore.get();
-  const headers: Record<string, string> = { Accept: 'application/json' };
+  const headers: Record<string, string> = {
+    Accept: 'application/json',
+    'Accept-Language': uiLanguage(),
+  };
 
   if (token) headers.Authorization = `Bearer ${token}`;
   if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;
@@ -132,6 +140,7 @@ export async function downloadFile(path: string, query?: RequestOptions['query']
     response = await fetch(buildUrl(path, query), {
       headers: {
         Accept: 'text/csv, application/json',
+        'Accept-Language': uiLanguage(),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
     });

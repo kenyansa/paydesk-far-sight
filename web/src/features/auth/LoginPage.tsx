@@ -79,6 +79,7 @@ export default function LoginPage() {
               <Field data-invalid={form.formState.errors.email ? true : undefined}>
                 <FieldLabel htmlFor="email">{t('auth.email')}</FieldLabel>
                 <Input
+                  aria-invalid={form.formState.errors.email ? true : undefined}
                   id="email"
                   type="email"
                   autoComplete="email"
@@ -90,6 +91,7 @@ export default function LoginPage() {
               <Field data-invalid={form.formState.errors.password ? true : undefined}>
                 <FieldLabel htmlFor="password">{t('auth.password')}</FieldLabel>
                 <Input
+                  aria-invalid={form.formState.errors.password ? true : undefined}
                   id="password"
                   type="password"
                   autoComplete="current-password"

@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
+import { setLocale } from '@/i18n';
 import { StatusPill } from './StatusPill';
 
 describe('StatusPill', () => {
@@ -16,5 +17,19 @@ describe('StatusPill', () => {
     expect(container.firstChild).toHaveAttribute('data-tone', 'danger');
     rerender(<StatusPill kind="kyc" status="approved" />);
     expect(container.firstChild).toHaveAttribute('data-tone', 'success');
+  });
+});
+
+describe('StatusPill labels', () => {
+  afterEach(() => setLocale('en'));
+
+  it('covers reconciliation runs and follows the language', () => {
+    const { rerender } = render(<StatusPill kind="reconciliation" status="completed" />);
+    expect(screen.getByText('Completed')).toBeInTheDocument();
+    act(() => setLocale('sw'));
+    rerender(<StatusPill kind="payment" status="success" />);
+    expect(screen.getByText('Imelipwa')).toBeInTheDocument();
+    rerender(<StatusPill kind="merchant" status="under_review" />);
+    expect(screen.getByText('Inakaguliwa')).toBeInTheDocument();
   });
 });

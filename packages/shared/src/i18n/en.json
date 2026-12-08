@@ -469,5 +469,27 @@
       "reconciliation_item": "Reconciliation item"
     },
     "empty": "No audit entries match these filters."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "tooShort": "Use at least {{minimum}} characters.",
+    "tooLong": "Use at most {{maximum}} characters.",
+    "numberMin": "Enter at least {{minimum}}.",
+    "numberMax": "Enter at most {{maximum}}.",
+    "number": "Enter a number.",
+    "email": "Enter a valid email address.",
+    "invalid": "This value is not valid.",
+    "choose": "Choose one of the options.",
+    "phoneFormat": "Use the format 2547XXXXXXXX.",
+    "passwordLetter": "Include at least one letter.",
+    "passwordNumber": "Include at least one number.",
+    "kraPinFormat": "Use the KRA PIN format, e.g. P051234567X.",
+    "otpCode": "Enter the 6-digit code.",
+    "rejectReason": "Give a reason for rejecting.",
+    "pickDate": "Pick a date.",
+    "dateOrder": "The end date must be on or after the start date.",
+    "rangeTooLong": "A run can cover at most 92 days.",
+    "noteRequired": "Add a note.",
+    "wholeShillings": "Whole shillings only."
   }
 }

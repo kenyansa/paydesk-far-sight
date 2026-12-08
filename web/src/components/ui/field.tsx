@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
 
@@ -170,16 +171,22 @@ function FieldError({
 }: React.ComponentProps<'div'> & {
   errors?: Array<{ message?: string } | undefined>;
 }) {
+  // PayDesk: schema messages are i18n keys (validation.*); show them translated.
+  const { t, i18n } = useTranslation();
   const content = useMemo(() => {
     if (children) {
       return children;
     }
-
     if (!errors?.length) {
       return null;
     }
 
-    const uniqueErrors = [...new Map(errors.map((error) => [error?.message, error])).values()];
+    const translate = (message?: string) =>
+      message && i18n.exists(message) ? t(message) : message;
+    const translated = errors.map((error) =>
+      error ? { ...error, message: translate(error.message) } : error,
+    );
+    const uniqueErrors = [...new Map(translated.map((error) => [error?.message, error])).values()];
 
     if (uniqueErrors?.length == 1) {
       return uniqueErrors[0]?.message;
@@ -190,7 +197,7 @@ function FieldError({
         {uniqueErrors.map((error, index) => error?.message && <li key={index}>{error.message}</li>)}
       </ul>
     );
-  }, [children, errors]);
+  }, [children, errors, t, i18n]);
 
   if (!content) {
     return null;

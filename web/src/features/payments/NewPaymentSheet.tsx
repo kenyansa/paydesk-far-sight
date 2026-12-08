@@ -107,6 +107,7 @@ export function NewPaymentSheet({
                 <Field data-invalid={errors.amount ? true : undefined}>
                   <FieldLabel htmlFor="amount">{t('payments.amount')}</FieldLabel>
                   <Input
+                    aria-invalid={errors.amount ? true : undefined}
                     id="amount"
                     inputMode="numeric"
                     autoFocus
@@ -118,6 +119,7 @@ export function NewPaymentSheet({
                 <Field data-invalid={errors.payer_phone ? true : undefined}>
                   <FieldLabel htmlFor="payer_phone">{t('payments.payerPhone')}</FieldLabel>
                   <Input
+                    aria-invalid={errors.payer_phone ? true : undefined}
                     id="payer_phone"
                     inputMode="numeric"
                     autoComplete="tel"
@@ -129,13 +131,22 @@ export function NewPaymentSheet({
                 </Field>
                 <Field data-invalid={errors.reference ? true : undefined}>
                   <FieldLabel htmlFor="reference">{t('payments.reference')}</FieldLabel>
-                  <Input id="reference" {...form.register('reference')} />
+                  <Input
+                    aria-invalid={errors.reference ? true : undefined}
+                    id="reference"
+                    {...form.register('reference')}
+                  />
                   <FieldDescription>{t('payments.referenceHint')}</FieldDescription>
                   <FieldError errors={[errors.reference]} />
                 </Field>
                 <Field data-invalid={errors.description ? true : undefined}>
                   <FieldLabel htmlFor="description">{t('payments.description')}</FieldLabel>
-                  <Textarea id="description" rows={2} {...form.register('description')} />
+                  <Textarea
+                    aria-invalid={errors.description ? true : undefined}
+                    id="description"
+                    rows={2}
+                    {...form.register('description')}
+                  />
                   <FieldError errors={[errors.description]} />
                 </Field>
                 <Button type="submit" size="lg" disabled={create.isPending}>
