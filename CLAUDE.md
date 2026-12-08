@@ -16,6 +16,30 @@ The build phases are in `plan.md`.
 - **Integrations:** Safaricom Daraja (STK Push and STK Query, ngrok callback in dev), Mailpit. Receipts and notifications are **email only**: no SMS.
 - **Infra:** Docker Compose (app, queue, postgres, redis, web, mailpit), GitHub Actions (lint, test, build), OpenAPI served at `/api/docs`.
 
+## Commands
+
+PHP and Composer are **not** installed on the host: run all PHP through the `app` container.
+
+```sh
+cp .env.example .env && cp api/.env.example api/.env   # first time; fill in secrets
+docker compose up -d --build                           # API :8000, Mailpit UI :8025
+docker compose exec app php artisan migrate:fresh --seed
+docker compose exec app php artisan test                          # Pest (uses paydesk_test DB)
+docker compose exec app php artisan test --filter=SchemaTest      # one file / test name
+docker compose exec app ./vendor/bin/pint                         # PHP style (api/pint.json)
+docker compose exec -e COMPOSER_HOME=/tmp/composer app composer require <pkg>
+npm run lint && npm run typecheck && npm run format:check         # TS workspaces
+```
+
+Seeded logins: `admin@`, `merchant@`, `gov@`, `payer@paydesk.test`, password `SEED_DEFAULT_PASSWORD` from `api/.env`.
+
+## Backend layout
+
+- Models live in `api/app/Models`. Enums and (from Phase 2) services, controllers and jobs live in `api/app/Modules/<Module>/`.
+- Status fields are deliberately **not** mass-assignable. Change them only through the state machines; factories and seeders bypass this for fixtures only.
+- `AuditLog` and `LedgerEntry` use the `AppendOnly` trait, which throws on update/delete.
+- Throw `App\Support\ApiException($message, $code, $status)` for expected API errors. `ApiExceptionRenderer` turns every exception into `{ message, code, errors? }`.
+
 ## Coding rules
 
 - **Always use TypeScript** for all web, mobile, shared and tooling code. Never write plain `.js`/`.jsx`. The Laravel API stays in PHP.
@@ -32,6 +56,7 @@ The build phases are in `plan.md`.
 - Tests use the fake `MpesaClient` binding. The demo uses the simulator command, so nothing depends on Safaricom being up.
 - Follow the build phases in `plan.md`.
 - Initialize git if it isn't already, and commit after every major milestone.
+- "When committing changes to git, never add a Co-Authored-By line or AI attribution to the commit message."
 
 ## Security boundaries
 
