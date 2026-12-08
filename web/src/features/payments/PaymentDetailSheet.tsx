@@ -1,7 +1,12 @@
+import { RotateCcwIcon } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { usePayment } from '@/api/payments';
+import { toast } from 'sonner';
+import { usePayment, useReversePayment } from '@/api/payments';
 import { ErrorState } from '@/components/ErrorState';
+import { ReasonDialog } from '@/components/ReasonDialog';
 import { StatusPill } from '@/components/StatusPill';
+import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import {
   Sheet,
@@ -11,9 +16,13 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet';
 import { Skeleton } from '@/components/ui/skeleton';
-import { formatDateTime, formatKES } from '@/lib/format';
+import { errorMessage } from '@/lib/errors';
+import { formatAmount, formatDateTime, formatKES } from '@/lib/format';
 
-/** Transaction detail drawer with the event timeline (spec 6.2). Polls while open payments change. */
+/**
+ * Transaction detail drawer with the event timeline (spec 6.2). Polls while
+ * open payments change. Admins can reverse a successful payment here.
+ */
 export function PaymentDetailSheet({
   paymentId,
   scope = 'merchant',
@@ -27,6 +36,8 @@ export function PaymentDetailSheet({
   const query = usePayment(paymentId, scope);
   const p = query.data;
   const locale = i18n.resolvedLanguage === 'sw' ? 'sw-KE' : 'en-KE';
+  const reverse = useReversePayment();
+  const [reversing, setReversing] = useState(false);
 
   const rows: [string, string | null | undefined][] = p
     ? [
@@ -61,6 +72,12 @@ export function PaymentDetailSheet({
                 <p className="text-2xl font-semibold tabular-nums">{formatKES(p.amount)}</p>
                 <StatusPill kind="payment" status={p.status} />
               </div>
+              {scope === 'admin' && p.status === 'success' && (
+                <Button variant="outline" className="self-start" onClick={() => setReversing(true)}>
+                  <RotateCcwIcon aria-hidden="true" />
+                  {t('payments.reverse.action')}
+                </Button>
+              )}
               <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
                 {rows
                   .filter(([, value]) => value)
@@ -109,6 +126,28 @@ export function PaymentDetailSheet({
           )}
         </div>
       </SheetContent>
+      {p && (
+        <ReasonDialog
+          open={reversing}
+          onOpenChange={setReversing}
+          title={t('payments.reverse.title', { reference: p.reference })}
+          description={t('payments.reverse.body', { amount: formatAmount(p.amount) })}
+          confirmLabel={t('payments.reverse.confirm')}
+          pending={reverse.isPending}
+          onConfirm={(reason) =>
+            reverse.mutate(
+              { id: p.id, reason },
+              {
+                onSuccess: () => {
+                  toast.success(t('payments.reverse.done'));
+                  setReversing(false);
+                },
+                onError: (e) => toast.error(errorMessage(e, t)),
+              },
+            )
+          }
+        />
+      )}
     </Sheet>
   );
 }

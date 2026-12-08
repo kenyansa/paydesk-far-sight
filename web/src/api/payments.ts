@@ -8,7 +8,7 @@ import type {
   PaymentFilters,
   PaymentResponse,
 } from '@paydesk/shared';
-import { api } from './client';
+import { api, downloadFile } from './client';
 import { queryClient, queryKeys } from './queryClient';
 
 /** How often an open payment is re-read while the UI waits for the payer (spec 3.2). */
@@ -80,5 +80,31 @@ export function useRetryPayment() {
       queryClient.setQueryData(queryKeys.payment(r.data.id), r);
       invalidatePaymentLists();
     },
+  });
+}
+
+/** Admin: success → reversed (ledger reversal, merchant emailed). */
+export function useReversePayment() {
+  return useMutation({
+    mutationFn: ({ id, reason }: { id: number; reason: string }) =>
+      api<PaymentResponse>(`/admin/payments/${id}/reverse`, { method: 'POST', body: { reason } }),
+    onSuccess: (r) => {
+      queryClient.setQueryData(queryKeys.adminPayment(r.data.id), r);
+      void queryClient.invalidateQueries({ queryKey: ['admin', 'payments'] });
+      void queryClient.invalidateQueries({ queryKey: ['ledger'] });
+    },
+  });
+}
+
+/** CSV of the current filters (no paging): merchant or admin list. */
+export function useExportPayments(scope: 'merchant' | 'admin') {
+  return useMutation({
+    // Paging does not apply to an export (undefined values are left out of the URL).
+    mutationFn: (filters: PaymentFilters) =>
+      downloadFile(scope === 'admin' ? '/admin/payments/export' : '/payments/export', {
+        ...filters,
+        page: undefined,
+        per_page: undefined,
+      }),
   });
 }

@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/dialog';
 import { errorMessage } from '@/lib/errors';
 import { formatBytes, formatDateTime } from '@/lib/format';
-import { ReasonDialog } from './ReasonDialog';
+import { ReasonDialog } from '@/components/ReasonDialog';
 
 /** One document in the admin review: preview, verification note, approve/reject. */
 export function DocumentReviewCard({

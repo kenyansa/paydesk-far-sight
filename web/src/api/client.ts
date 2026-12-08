@@ -121,6 +121,50 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
 }
 
 /**
+ * Download a file the API streams (CSV exports). Uses fetch rather than a
+ * plain link so the bearer token is sent; the browser then saves the blob
+ * under the filename from Content-Disposition.
+ */
+export async function downloadFile(path: string, query?: RequestOptions['query']): Promise<void> {
+  const token = tokenStore.get();
+  let response: Response;
+  try {
+    response = await fetch(buildUrl(path, query), {
+      headers: {
+        Accept: 'text/csv, application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+    });
+  } catch {
+    throw new ApiError('Could not reach PayDesk.', 0, 'network_error');
+  }
+
+  if (!response.ok) {
+    const err = ((await response.json().catch(() => null)) ?? {}) as Partial<ApiErrorBody>;
+    if (response.status === 401 && token) {
+      tokenStore.clear();
+      unauthorizedHandler?.();
+    }
+    throw new ApiError(
+      err.message ?? `Download failed (${response.status}).`,
+      response.status,
+      err.code ?? 'http_error',
+    );
+  }
+
+  const disposition = response.headers.get('Content-Disposition') ?? '';
+  const filename = /filename="?([^";]+)"?/.exec(disposition)?.[1] ?? 'paydesk-export.csv';
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+/**
  * A fresh Idempotency-Key (UUID v4) for one logical payment request.
  * crypto.randomUUID only exists in secure contexts (HTTPS or localhost), so
  * the portal opened over plain http on a LAN address (a phone during the demo)

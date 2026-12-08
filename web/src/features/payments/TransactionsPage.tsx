@@ -1,9 +1,10 @@
-import { PlusIcon, XIcon } from 'lucide-react';
+import { DownloadIcon, PlusIcon, XIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { PAYMENT_STATUSES, type PaymentFilters, type PaymentStatus } from '@paydesk/shared';
-import { usePayments } from '@/api/payments';
+import { toast } from 'sonner';
+import { useExportPayments, usePayments } from '@/api/payments';
 import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
 import { PageHeader } from '@/components/PageHeader';
@@ -20,6 +21,8 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
+import { errorMessage } from '@/lib/errors';
+import { cn } from '@/lib/utils';
 import { NewPaymentSheet } from './NewPaymentSheet';
 import { PaymentDetailSheet } from './PaymentDetailSheet';
 import { PaymentsTable } from './PaymentsTable';
@@ -72,6 +75,7 @@ export default function TransactionsPage({ scope = 'merchant' }: { scope?: 'merc
   }, [search]);
 
   const list = usePayments(filters, scope);
+  const exporter = useExportPayments(scope);
   const hasFilters = Boolean(filters.q || filters.status || filters.from || filters.to);
 
   return (
@@ -80,12 +84,27 @@ export default function TransactionsPage({ scope = 'merchant' }: { scope?: 'merc
         title={scope === 'admin' ? t('admin.transactions.title') : t('nav.transactions')}
         description={scope === 'admin' ? t('admin.transactions.subtitle') : undefined}
         actions={
-          scope === 'merchant' && (
-            <Button onClick={() => setNewOpen(true)}>
-              <PlusIcon aria-hidden="true" />
-              {t('payments.new')}
+          <>
+            <Button
+              variant="outline"
+              disabled={exporter.isPending}
+              onClick={() =>
+                exporter.mutate(filters, {
+                  onSuccess: () => toast.success(t('payments.exported')),
+                  onError: (e) => toast.error(errorMessage(e, t)),
+                })
+              }
+            >
+              <DownloadIcon aria-hidden="true" />
+              {exporter.isPending ? t('payments.exporting') : t('payments.export')}
             </Button>
-          )
+            {scope === 'merchant' && (
+              <Button onClick={() => setNewOpen(true)}>
+                <PlusIcon aria-hidden="true" />
+                {t('payments.new')}
+              </Button>
+            )}
+          </>
         }
       />
 
@@ -168,7 +187,11 @@ export default function TransactionsPage({ scope = 'merchant' }: { scope?: 'merc
           ) : list.data.data.length === 0 ? (
             <EmptyState message={hasFilters ? t('payments.empty') : t('dashboard.empty')} />
           ) : (
-            <div aria-busy={list.isFetching}>
+            <div
+              aria-busy={list.isFetching}
+              // Previous results stay visible while a new filter loads: dim them.
+              className={cn('transition-opacity', list.isPlaceholderData && 'opacity-50')}
+            >
               <PaymentsTable
                 payments={list.data.data}
                 onOpen={(p) => setDetailId(p.id)}

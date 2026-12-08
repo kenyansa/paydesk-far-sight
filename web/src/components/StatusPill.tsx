@@ -4,6 +4,7 @@ import {
   CircleDashedIcon,
   ClockIcon,
   InfoIcon,
+  Loader2Icon,
   type LucideIcon,
   RotateCcwIcon,
   SendIcon,
@@ -16,21 +17,15 @@ import {
   KYC_DOCUMENT_STATUS_TONE,
   MERCHANT_STATUS_TONE,
   PAYMENT_STATUS_TONE,
+  RECONCILIATION_RUN_STATUS_TONE,
   statusLabelKey,
   type KycDocumentStatus,
   type MerchantStatus,
   type PaymentStatus,
-  type StatusTone,
+  type ReconciliationRunStatus,
 } from '@paydesk/shared';
+import { TONE_CLASSES } from '@/lib/tones';
 import { cn } from '@/lib/utils';
-
-const TONE_CLASSES: Record<StatusTone, string> = {
-  success: 'bg-tone-success-bg text-tone-success ring-tone-success/20',
-  pending: 'bg-tone-pending-bg text-tone-pending ring-tone-pending/25',
-  danger: 'bg-tone-danger-bg text-tone-danger ring-tone-danger/20',
-  info: 'bg-tone-info-bg text-tone-info ring-tone-info/20',
-  neutral: 'bg-tone-neutral-bg text-tone-neutral ring-tone-neutral/15',
-};
 
 /** One icon per status, so state never depends on colour alone. */
 const ICONS: Record<string, LucideIcon> = {
@@ -51,12 +46,16 @@ const ICONS: Record<string, LucideIcon> = {
   suspended: ShieldAlertIcon,
   // kyc documents
   approved: CheckCircle2Icon,
+  // reconciliation runs
+  running: Loader2Icon,
+  completed: CheckCircle2Icon,
 };
 
 type Props =
   | { kind: 'payment'; status: PaymentStatus; className?: string }
   | { kind: 'merchant'; status: MerchantStatus; className?: string }
-  | { kind: 'kyc'; status: KycDocumentStatus; className?: string };
+  | { kind: 'kyc'; status: KycDocumentStatus; className?: string }
+  | { kind: 'reconciliation'; status: ReconciliationRunStatus; className?: string };
 
 /** Status badge: tinted background, AA-contrast text, an icon and a translated label. */
 export function StatusPill({ kind, status, className }: Props) {
@@ -66,7 +65,9 @@ export function StatusPill({ kind, status, className }: Props) {
       ? PAYMENT_STATUS_TONE[status]
       : kind === 'merchant'
         ? MERCHANT_STATUS_TONE[status]
-        : KYC_DOCUMENT_STATUS_TONE[status];
+        : kind === 'kyc'
+          ? KYC_DOCUMENT_STATUS_TONE[status]
+          : RECONCILIATION_RUN_STATUS_TONE[status];
   // A pending KYC document reads better with the clock than the "send" icon.
   const Icon = (kind === 'kyc' && status === 'pending' ? ClockIcon : ICONS[status]) ?? InfoIcon;
 

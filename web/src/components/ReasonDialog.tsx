@@ -13,7 +13,7 @@ import {
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/textarea';
 
-/** Confirmation dialog that requires a reason (rejections, suspension). */
+/** Confirmation dialog that requires a reason or note (rejections, suspension, reversal, resolving). */
 export function ReasonDialog({
   open,
   onOpenChange,
@@ -22,6 +22,8 @@ export function ReasonDialog({
   confirmLabel,
   pending,
   onConfirm,
+  fieldLabel,
+  confirmVariant = 'destructive',
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -30,6 +32,9 @@ export function ReasonDialog({
   confirmLabel: string;
   pending: boolean;
   onConfirm: (reason: string) => void;
+  /** Defaults to "Reason". */
+  fieldLabel?: string;
+  confirmVariant?: 'destructive' | 'default';
 }) {
   const { t } = useTranslation();
   const [reason, setReason] = useState('');
@@ -38,7 +43,8 @@ export function ReasonDialog({
   function confirm() {
     const parsed = reasonSchema.safeParse({ reason });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message);
+      // Empty or only spaces, or over 1000 characters.
+      setError(reason.trim() === '' ? t('common.reasonRequired') : t('common.reasonTooLong'));
       return;
     }
     onConfirm(parsed.data.reason);
@@ -61,13 +67,18 @@ export function ReasonDialog({
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <Field data-invalid={error ? true : undefined}>
-          <FieldLabel htmlFor="reason">{t('common.reason')}</FieldLabel>
+          <FieldLabel htmlFor="reason">{fieldLabel ?? t('common.reason')}</FieldLabel>
           <Textarea
             id="reason"
             rows={3}
             autoFocus
             value={reason}
-            onChange={(e) => setReason(e.target.value)}
+            onChange={(e) => {
+              setReason(e.target.value);
+              setError(undefined);
+            }}
+            maxLength={1000}
+            aria-invalid={error ? true : undefined}
           />
           <FieldError>{error}</FieldError>
         </Field>
@@ -75,7 +86,7 @@ export function ReasonDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             {t('common.cancel')}
           </Button>
-          <Button variant="destructive" disabled={pending} onClick={confirm}>
+          <Button variant={confirmVariant} disabled={pending} onClick={confirm}>
             {confirmLabel}
           </Button>
         </DialogFooter>

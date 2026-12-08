@@ -12,7 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { errorMessage } from '@/lib/errors';
 import { DocumentReviewCard } from './DocumentReviewCard';
-import { ReasonDialog } from './ReasonDialog';
+import { ReasonDialog } from '@/components/ReasonDialog';
 
 /**
  * Merchant review (spec 6.2): details, each document with preview and a

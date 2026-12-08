@@ -7,14 +7,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
 import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { NewPaymentSheet } from '@/features/payments/NewPaymentSheet';
 import { PaymentDetailSheet } from '@/features/payments/PaymentDetailSheet';
@@ -102,7 +95,6 @@ export default function DashboardPage() {
           <Card>
             <CardHeader>
               <CardTitle>{t('dashboard.recent')}</CardTitle>
-              <CardDescription className="sr-only">{t('dashboard.recent')}</CardDescription>
               <CardAction>
                 <Button variant="ghost" size="sm" asChild>
                   <Link to="/transactions">

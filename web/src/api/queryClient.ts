@@ -29,4 +29,9 @@ export const queryKeys = {
   adminMerchant: (id: number) => ['admin', 'merchant', id] as const,
   adminPayments: (filters?: object) => ['admin', 'payments', filters ?? {}] as const,
   adminPayment: (id: number) => ['admin', 'payment', id] as const,
+  ledger: (page: number) => ['ledger', page] as const,
+  reconciliationRuns: (page: number) => ['admin', 'reconciliation', 'runs', page] as const,
+  reconciliationRun: (id: number, status?: string) =>
+    ['admin', 'reconciliation', 'run', id, status ?? 'all'] as const,
+  auditLogs: (filters: object) => ['admin', 'audit-logs', filters] as const,
 };

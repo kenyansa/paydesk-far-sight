@@ -3,8 +3,9 @@
  * on slow connections. Guards decide who may see what:
  *
  *   public       /, /register, /verify-email, /login
- *   merchant     /onboarding, /under-review (by KYC status), /dashboard, /transactions (active only)
- *   admin        /admin/kyc, /admin/merchants/:id, /admin/transactions
+ *   merchant     /onboarding, /under-review (by KYC status), /dashboard, /transactions, /ledger (active only)
+ *   admin        /admin/kyc, /admin/merchants/:id, /admin/transactions,
+ *                /admin/reconciliation(/:id), /admin/audit-log
  *   any role     /settings, /home (redirects to the user's place)
  */
 import { lazy } from 'react';
@@ -29,6 +30,10 @@ const DashboardPage = lazy(() => import('@/features/dashboard/DashboardPage'));
 const TransactionsPage = lazy(() => import('@/features/payments/TransactionsPage'));
 const KycQueuePage = lazy(() => import('@/features/admin/KycQueuePage'));
 const MerchantReviewPage = lazy(() => import('@/features/admin/MerchantReviewPage'));
+const LedgerPage = lazy(() => import('@/features/ledger/LedgerPage'));
+const ReconciliationPage = lazy(() => import('@/features/reconciliation/ReconciliationPage'));
+const RunDetailPage = lazy(() => import('@/features/reconciliation/RunDetailPage'));
+const AuditLogPage = lazy(() => import('@/features/audit/AuditLogPage'));
 const SettingsPage = lazy(() => import('@/features/settings/SettingsPage'));
 const NotFoundPage = lazy(() => import('@/components/NotFoundPage'));
 
@@ -103,6 +108,7 @@ export const router = createBrowserRouter([
             children: [
               { path: '/dashboard', element: <DashboardPage /> },
               { path: '/transactions', element: <TransactionsPage /> },
+              { path: '/ledger', element: <LedgerPage /> },
             ],
           },
         ],
@@ -117,6 +123,9 @@ export const router = createBrowserRouter([
           { path: '/admin/kyc', element: <KycQueuePage /> },
           { path: '/admin/merchants/:id', element: <MerchantReviewPage /> },
           { path: '/admin/transactions', element: <TransactionsPage scope="admin" /> },
+          { path: '/admin/reconciliation', element: <ReconciliationPage /> },
+          { path: '/admin/reconciliation/:id', element: <RunDetailPage /> },
+          { path: '/admin/audit-log', element: <AuditLogPage /> },
         ],
       },
       { path: '/settings', element: <SettingsPage /> },

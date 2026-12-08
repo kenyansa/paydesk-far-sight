@@ -1,5 +1,8 @@
 import {
   ArrowLeftRightIcon,
+  BookOpenIcon,
+  ScaleIcon,
+  ScrollTextIcon,
   ClipboardCheckIcon,
   LayoutDashboardIcon,
   type LucideIcon,
@@ -15,12 +18,14 @@ export interface NavItem {
   icon: LucideIcon;
 }
 
-/** Role decides which sidebar items appear (spec 6.2). Phase 6 adds ledger, reconciliation, audit log. */
+/** Role decides which sidebar items appear (spec 6.2). */
 export function navItems(user: User, merchant: Merchant | null): NavItem[] {
   if (user.role === 'admin') {
     return [
       { to: '/admin/kyc', labelKey: 'nav.kycQueue', icon: ClipboardCheckIcon },
       { to: '/admin/transactions', labelKey: 'nav.allTransactions', icon: ArrowLeftRightIcon },
+      { to: '/admin/reconciliation', labelKey: 'nav.reconciliation', icon: ScaleIcon },
+      { to: '/admin/audit-log', labelKey: 'nav.auditLog', icon: ScrollTextIcon },
       { to: '/settings', labelKey: 'nav.settings', icon: SettingsIcon },
     ];
   }
@@ -29,6 +34,7 @@ export function navItems(user: User, merchant: Merchant | null): NavItem[] {
     return [
       { to: '/dashboard', labelKey: 'nav.dashboard', icon: LayoutDashboardIcon },
       { to: '/transactions', labelKey: 'nav.transactions', icon: ArrowLeftRightIcon },
+      { to: '/ledger', labelKey: 'nav.ledger', icon: BookOpenIcon },
       { to: '/settings', labelKey: 'nav.settings', icon: SettingsIcon },
     ];
   }
