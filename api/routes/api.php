@@ -7,6 +7,10 @@ use App\Modules\Kyc\Http\Controllers\AdminKycController;
 use App\Modules\Kyc\Http\Controllers\KycController;
 use App\Modules\Kyc\Http\Controllers\KycFileController;
 use App\Modules\Merchants\Http\Controllers\MerchantController;
+use App\Modules\Payments\Http\Controllers\AdminPaymentController;
+use App\Modules\Payments\Http\Controllers\MpesaCallbackController;
+use App\Modules\Payments\Http\Controllers\PayerController;
+use App\Modules\Payments\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -64,3 +68,31 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->name('admin.
 Route::get('/kyc/documents/{document}/file', KycFileController::class)
     ->middleware(['signed:relative', 'throttle:60,1'])
     ->name('kyc.documents.file');
+
+// --- Payments (active merchants only: 403 merchant_not_active until KYC is approved) ---
+Route::middleware(['auth:sanctum', 'role:merchant', 'merchant.active'])->prefix('payments')->name('payments.')
+    ->controller(PaymentController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->middleware(['throttle:payments', 'idempotent'])->name('store');
+        Route::get('/{payment}', 'show')->whereNumber('payment')->name('show');
+        Route::post('/{payment}/retry', 'retry')->whereNumber('payment')->middleware(['throttle:payments', 'idempotent'])->name('retry');
+    });
+
+Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin/payments')->name('admin.payments.')
+    ->controller(AdminPaymentController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/{payment}', 'show')->whereNumber('payment')->name('show');
+    });
+
+// --- Payer (mobile app) ---
+Route::middleware(['auth:sanctum', 'role:payer'])->controller(PayerController::class)->group(function () {
+    Route::get('/public/merchants', 'merchants')->name('public.merchants');
+    Route::post('/pay', 'pay')->middleware(['throttle:payments', 'idempotent'])->name('pay');
+    Route::get('/pay/history', 'history')->name('pay.history');
+    Route::get('/pay/{id}', 'show')->whereNumber('id')->name('pay.show');
+});
+
+// --- Daraja STK callback: no auth; URL secret (+ optional IP allowlist) checked by middleware ---
+Route::post('/mpesa/callback/{secret}', MpesaCallbackController::class)
+    ->middleware('mpesa.callback')
+    ->name('mpesa.callback');

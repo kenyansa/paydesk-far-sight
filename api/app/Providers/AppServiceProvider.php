@@ -3,8 +3,14 @@
 namespace App\Providers;
 
 use App\Models\Merchant;
+use App\Models\Payment;
 use App\Modules\Merchants\Policies\MerchantPolicy;
+use App\Modules\Payments\Mpesa\DarajaMpesaClient;
+use App\Modules\Payments\Mpesa\FakeMpesaClient;
+use App\Modules\Payments\Mpesa\MpesaClient;
+use App\Modules\Payments\Policies\PaymentPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
@@ -17,7 +23,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Real Daraja, or the offline fake (tests, demos). Singleton so tests can script the fake.
+        $this->app->singleton(MpesaClient::class, fn () => config('services.mpesa.fake')
+            ? new FakeMpesaClient
+            : new DarajaMpesaClient);
     }
 
     /**
@@ -27,8 +36,14 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureRateLimiting();
 
+        $proxies = (string) config('paydesk.trusted_proxies');
+        if ($proxies !== '') {
+            TrustProxies::at($proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
+        }
+
         // Policies live in their modules, outside Laravel's auto-discovery path.
         Gate::policy(Merchant::class, MerchantPolicy::class);
+        Gate::policy(Payment::class, PaymentPolicy::class);
     }
 
     /**
@@ -54,6 +69,10 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(3)->by('challenge:'.$request->input('challenge_id')),
             Limit::perMinute(10)->by('ip:'.$request->ip()),
         ]);
+
+        // 30/min per merchant (merchant routes) or per payer (POST /pay).
+        RateLimiter::for('payments', fn (Request $request) => Limit::perMinute(30)
+            ->by($request->user()?->merchant?->id ? 'merchant:'.$request->user()->merchant->id : 'user:'.$request->user()?->id));
 
         RateLimiter::for('register', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
     }

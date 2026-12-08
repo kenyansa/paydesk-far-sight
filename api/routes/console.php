@@ -1,8 +1,10 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+/*
+ * Scheduled tasks, run by the `scheduler` container (php artisan schedule:work).
+ */
+
+// Resolve pending payments past expires_at via STK Query (spec §3.2).
+Schedule::command('payments:sweep')->everyMinute()->withoutOverlapping();

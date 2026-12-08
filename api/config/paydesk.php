@@ -22,6 +22,10 @@ return [
         'token_ttl_minutes' => (int) env('AUTH_TOKEN_TTL_MINUTES', 720),
     ],
 
+    // Proxies allowed to set X-Forwarded-For (comma-separated IPs/CIDRs, or *).
+    // Needed for the M-Pesa IP allowlist behind nginx/ngrok. Empty = trust none.
+    'trusted_proxies' => env('TRUSTED_PROXIES', ''),
+
     // Origin of the React web portal (CORS, links in emails).
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
 

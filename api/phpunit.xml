@@ -33,6 +33,10 @@
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <server name="MPESA_FAKE" value="true" force="true"/>
+        <!-- Fixed callback secret and no IP allowlist, whatever the dev .env says. -->
+        <server name="MPESA_CALLBACK_SECRET" value="test-callback-secret" force="true"/>
+        <server name="MPESA_ALLOWED_IPS" value="" force="true"/>
+        <server name="TRUSTED_PROXIES" value="" force="true"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>

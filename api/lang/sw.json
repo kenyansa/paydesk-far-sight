@@ -12,5 +12,12 @@
     "We could not approve :name yet. Fix the items below and submit again.": "Hatukuweza kuidhinisha :name bado. Rekebisha mambo yaliyo hapa chini kisha uwasilishe tena.",
     ":name has been suspended and cannot collect payments. Contact support for help.": ":name imesimamishwa na haiwezi kupokea malipo. Wasiliana na usaidizi kwa msaada.",
     "Reason": "Sababu",
-    "Open PayDesk": "Fungua PayDesk"
+    "Open PayDesk": "Fungua PayDesk",
+    "Payment receipt: KES :amount": "Risiti ya malipo: KES :amount",
+    "You paid :name.": "Umelipa :name.",
+    ":name received a payment.": ":name imepokea malipo.",
+    "M-Pesa receipt": "Risiti ya M-Pesa",
+    "Reference": "Kumbukumbu",
+    "Phone": "Simu",
+    "Date": "Tarehe"
 }

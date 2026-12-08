@@ -52,6 +52,11 @@ final class ApiExceptionRenderer
                 'Too many requests. Please try again later.', 'too_many_requests', 429, null, $e->getHeaders(),
             ),
 
+            // e.g. a policy's denyAsNotFound(), or abort(404).
+            $e instanceof HttpExceptionInterface && $e->getStatusCode() === 404 => self::json(
+                'Resource not found.', 'not_found', 404,
+            ),
+
             $e instanceof HttpExceptionInterface => self::json(
                 $e->getMessage() ?: 'Request failed.', 'http_error', $e->getStatusCode(), null, $e->getHeaders(),
             ),

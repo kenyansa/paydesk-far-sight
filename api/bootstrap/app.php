@@ -2,6 +2,8 @@
 
 use App\Modules\Auth\Http\Middleware\EnsureRole;
 use App\Modules\Merchants\Http\Middleware\EnsureMerchantActive;
+use App\Modules\Payments\Http\Middleware\RequireIdempotencyKey;
+use App\Modules\Payments\Http\Middleware\VerifyMpesaCallback;
 use App\Support\ApiExceptionRenderer;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -16,12 +18,18 @@ return Application::configure(basePath: dirname(__DIR__))
         apiPrefix: 'api/v1',
         commands: __DIR__.'/../routes/console.php',
     )
+    // Module commands (payments:sweep, mpesa:simulate) live outside app/Console.
+    ->withCommands([__DIR__.'/../app/Modules/Payments/Console'])
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             // ->middleware('role:merchant') or 'role:merchant,admin'
             'role' => EnsureRole::class,
             // Payment routes: 403 merchant_not_active until KYC is approved.
             'merchant.active' => EnsureMerchantActive::class,
+            // POST /payments, /pay, retry: Idempotency-Key header required.
+            'idempotent' => RequireIdempotencyKey::class,
+            // Daraja callback: URL secret + optional IP allowlist.
+            'mpesa.callback' => VerifyMpesaCallback::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
