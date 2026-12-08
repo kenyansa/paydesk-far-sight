@@ -23,10 +23,11 @@ describe('StatusPill', () => {
 describe('StatusPill labels', () => {
   afterEach(() => setLocale('en'));
 
-  it('covers reconciliation runs and follows the language', () => {
+  it('covers reconciliation runs and follows the language', async () => {
     const { rerender } = render(<StatusPill kind="reconciliation" status="completed" />);
     expect(screen.getByText('Completed')).toBeInTheDocument();
-    act(() => setLocale('sw'));
+    // changeLanguage settles asynchronously: let React apply it inside act.
+    await act(async () => setLocale('sw'));
     rerender(<StatusPill kind="payment" status="success" />);
     expect(screen.getByText('Imelipwa')).toBeInTheDocument();
     rerender(<StatusPill kind="merchant" status="under_review" />);

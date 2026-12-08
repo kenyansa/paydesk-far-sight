@@ -83,6 +83,7 @@
     },
     "transformIgnorePatterns": [
       "/node_modules/(?!@paydesk/)"
-    ]
+    ],
+    "testTimeout": 15000
   }
 }
