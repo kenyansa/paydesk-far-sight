@@ -1,12 +1,14 @@
 # PayDesk local development stack.
 #   docker compose up -d --build
 #   API:      http://localhost:8000/api/v1/health
+#   Web:      http://localhost:5173 (React portal; proxies /api to nginx)
 #   Mailpit:  http://localhost:8025 (OTP codes and receipts land here)
 #
 # Infra credentials come from the root .env (copy .env.example). The Laravel
 # app reads api/.env; the values below override its connection hosts so the
 # containers talk to each other by service name.
-# The React web service is added in Phase 5 (see plan.md).
+# The web service runs the Vite dev server from the host checkout, so run
+# `npm install` on the host first (node_modules is shared through the mount).
 
 x-laravel: &laravel
   build:
@@ -57,6 +59,20 @@ services:
     <<: *laravel
     command: php artisan schedule:work
     restart: unless-stopped
+
+  web:
+    image: node:24-bookworm-slim
+    working_dir: /workspace
+    user: '${UID:-1000}:${GID:-1000}'
+    command: npm run dev -w web
+    environment:
+      API_PROXY_TARGET: http://nginx
+    ports:
+      - '${WEB_PORT:-5173}:5173'
+    volumes:
+      - .:/workspace
+    depends_on:
+      - nginx
 
   postgres:
     image: postgres:17-alpine
