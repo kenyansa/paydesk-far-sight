@@ -120,7 +120,9 @@ export default function RegisterPage() {
   return (
     <Card className="mx-auto w-full max-w-lg">
       <CardHeader>
-        <CardTitle className="text-xl">{t('auth.register.title')}</CardTitle>
+        <CardTitle role="heading" aria-level={1} className="text-xl">
+          {t('auth.register.title')}
+        </CardTitle>
         <CardDescription>{t(`merchantType.${type}`)}</CardDescription>
         <ol
           className="mt-4 flex items-center gap-2"

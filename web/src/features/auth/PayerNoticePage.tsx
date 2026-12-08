@@ -15,7 +15,9 @@ export default function PayerNoticePage() {
     <Card className="mx-auto max-w-md text-center">
       <CardHeader>
         <SmartphoneIcon className="mx-auto mb-2 size-8 text-brand" aria-hidden="true" />
-        <CardTitle>{t('auth.payerOnWeb.title')}</CardTitle>
+        <CardTitle role="heading" aria-level={1}>
+          {t('auth.payerOnWeb.title')}
+        </CardTitle>
         <CardDescription>{t('auth.payerOnWeb.body')}</CardDescription>
       </CardHeader>
       <CardContent>

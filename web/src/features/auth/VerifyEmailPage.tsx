@@ -24,7 +24,9 @@ export default function VerifyEmailPage() {
     return (
       <Card className="mx-auto w-full max-w-md">
         <CardHeader>
-          <CardTitle className="text-xl">{t('auth.verifyEmail.title')}</CardTitle>
+          <CardTitle role="heading" aria-level={1} className="text-xl">
+            {t('auth.verifyEmail.title')}
+          </CardTitle>
           <CardDescription>{t('auth.verifyEmail.missing')}</CardDescription>
         </CardHeader>
         <CardContent>
@@ -59,7 +61,9 @@ export default function VerifyEmailPage() {
   return (
     <Card className="mx-auto w-full max-w-md">
       <CardHeader>
-        <CardTitle className="text-xl">{t('auth.verifyEmail.title')}</CardTitle>
+        <CardTitle role="heading" aria-level={1} className="text-xl">
+          {t('auth.verifyEmail.title')}
+        </CardTitle>
         <CardDescription>
           {pending.email
             ? t('auth.verifyEmail.subtitle', { email: pending.email })

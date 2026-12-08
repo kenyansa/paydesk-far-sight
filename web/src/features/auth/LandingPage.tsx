@@ -38,7 +38,9 @@ export default function LandingPage() {
               <span className="mb-2 flex size-10 items-center justify-center rounded-md bg-accent text-accent-foreground">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
-              <CardTitle>{title}</CardTitle>
+              <CardTitle role="heading" aria-level={2}>
+                {title}
+              </CardTitle>
               <CardDescription>{body}</CardDescription>
             </CardHeader>
             <CardContent>

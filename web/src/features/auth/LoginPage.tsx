@@ -60,7 +60,7 @@ export default function LoginPage() {
   return (
     <Card className="mx-auto w-full max-w-md">
       <CardHeader>
-        <CardTitle className="text-xl">
+        <CardTitle role="heading" aria-level={1} className="text-xl">
           {challenge ? t('auth.otp.title') : t('auth.login.title')}
         </CardTitle>
         <CardDescription>
