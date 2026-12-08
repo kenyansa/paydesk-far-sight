@@ -37,7 +37,9 @@ Seeded logins: `admin@`, `merchant@`, `gov@`, `payer@paydesk.test`, password `SE
 
 - Models live in `api/app/Models`. Enums and (from Phase 2) services, controllers and jobs live in `api/app/Modules/<Module>/`.
 - Status fields are deliberately **not** mass-assignable. Change them only through the state machines; factories and seeders bypass this for fixtures only.
-- `AuditLog` and `LedgerEntry` use the `AppendOnly` trait, which throws on update/delete.
+- `audit_logs` and `ledger_entries` are append-only twice over: the `AppendOnly` model trait throws, and Postgres triggers reject any UPDATE or DELETE (so users with audit history can't be deleted either).
+- Schema additions to the spec (approved): `payments.amount > 0` CHECK, unique `users.phone`, and `otp_challenges.public_id`. That random UUID is the only challenge id clients ever see (`challenge_id`); never expose the numeric `id`.
+- Tests must run on `paydesk_test`. `phpunit.xml` sets it via `<server>` (Docker env vars would override `<env>`), and `tests/TestCase.php` refuses to run against any other database.
 - Throw `App\Support\ApiException($message, $code, $status)` for expected API errors. `ApiExceptionRenderer` turns every exception into `{ message, code, errors? }`.
 
 ## Coding rules
