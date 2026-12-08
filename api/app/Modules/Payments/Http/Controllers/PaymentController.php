@@ -5,6 +5,7 @@ namespace App\Modules\Payments\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\Payment;
 use App\Modules\Merchants\Http\Controllers\MerchantController;
+use App\Modules\Payments\Http\PaymentCsv;
 use App\Modules\Payments\Http\PaymentFilters;
 use App\Modules\Payments\Http\Requests\CreatePaymentRequest;
 use App\Modules\Payments\Http\Resources\PaymentResource;
@@ -13,6 +14,7 @@ use App\Support\Pagination;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /** Merchant payment endpoints (role:merchant, merchant.active). */
 class PaymentController extends Controller
@@ -29,6 +31,15 @@ class PaymentController extends Controller
             ->paginate($filters['per_page'] ?? 20);
 
         return Pagination::json($page, PaymentResource::class);
+    }
+
+    /** GET /payments/export: CSV of the filtered list (same filters, no paging). */
+    public function export(Request $request): StreamedResponse
+    {
+        $filters = PaymentFilters::validate($request);
+        $merchant = MerchantController::current($request);
+
+        return PaymentCsv::stream(PaymentFilters::apply($merchant->payments()->getQuery(), $filters), withMerchant: false);
     }
 
     /** GET /payments/{payment}: detail with the event timeline (polled every 3 s by the UI). */

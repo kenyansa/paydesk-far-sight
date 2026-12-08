@@ -18,8 +18,11 @@ return Application::configure(basePath: dirname(__DIR__))
         apiPrefix: 'api/v1',
         commands: __DIR__.'/../routes/console.php',
     )
-    // Module commands (payments:sweep, mpesa:simulate) live outside app/Console.
-    ->withCommands([__DIR__.'/../app/Modules/Payments/Console'])
+    // Module commands (payments:sweep, mpesa:simulate, reconciliation:run) live outside app/Console.
+    ->withCommands([
+        __DIR__.'/../app/Modules/Payments/Console',
+        __DIR__.'/../app/Modules/Reconciliation/Console',
+    ])
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             // ->middleware('role:merchant') or 'role:merchant,admin'

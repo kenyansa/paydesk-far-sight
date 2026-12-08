@@ -22,6 +22,14 @@ return [
         'token_ttl_minutes' => (int) env('AUTH_TOKEN_TTL_MINUTES', 720),
     ],
 
+    'reconciliation' => [
+        // A payment still initiated/pending this long after its STK prompt
+        // expired is flagged as stuck_pending (the sweeper runs every minute).
+        'stuck_grace_seconds' => (int) env('RECONCILIATION_STUCK_GRACE_SECONDS', 120),
+        // Longest date range one run may cover.
+        'max_range_days' => 92,
+    ],
+
     // Proxies allowed to set X-Forwarded-For (comma-separated IPs/CIDRs, or *).
     // Needed for the M-Pesa IP allowlist behind nginx/ngrok. Empty = trust none.
     'trusted_proxies' => env('TRUSTED_PROXIES', ''),

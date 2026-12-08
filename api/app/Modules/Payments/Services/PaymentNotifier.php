@@ -7,11 +7,12 @@ use App\Models\User;
 use App\Modules\Auth\Enums\UserRole;
 use App\Modules\Notifications\MailNotifier;
 use App\Modules\Payments\Mail\PaymentReceiptMail;
+use App\Modules\Payments\Mail\PaymentReversedMail;
 
 /**
- * Receipt emails for successful payments (email only, no SMS): one to the
- * merchant owner, and one to the payer if a payer account has that phone.
- * Queued after the payment's transaction commits.
+ * Payment emails (email only, no SMS), queued after the transaction commits:
+ * - receipt: to the merchant owner, and to the payer if a payer account has that phone;
+ * - reversal: to the merchant owner, with the admin's reason.
  */
 class PaymentNotifier
 {
@@ -30,5 +31,14 @@ class PaymentNotifier
             $this->mail->send($payer,
                 new PaymentReceiptMail(PaymentReceiptMail::summary($payment), forPayer: true), 'payment_receipt', $payload);
         }
+    }
+
+    public function reversed(Payment $payment, string $reason): void
+    {
+        $payment->loadMissing('merchant.user');
+
+        $this->mail->send($payment->merchant->user,
+            new PaymentReversedMail(PaymentReceiptMail::summary($payment), $reason),
+            'payment_reversed', ['payment_id' => $payment->id, 'receipt' => $payment->mpesa_receipt]);
     }
 }

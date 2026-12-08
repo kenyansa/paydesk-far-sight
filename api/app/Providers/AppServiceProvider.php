@@ -74,6 +74,9 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('payments', fn (Request $request) => Limit::perMinute(30)
             ->by($request->user()?->merchant?->id ? 'merchant:'.$request->user()->merchant->id : 'user:'.$request->user()?->id));
 
+        // CSV exports stream whole tables: a few per minute per user is plenty.
+        RateLimiter::for('exports', fn (Request $request) => Limit::perMinute(10)
+            ->by((string) $request->user()?->id ?: $request->ip()));
         RateLimiter::for('register', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
     }
 }

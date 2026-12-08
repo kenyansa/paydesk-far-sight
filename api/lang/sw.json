@@ -19,5 +19,7 @@
     "M-Pesa receipt": "Risiti ya M-Pesa",
     "Reference": "Kumbukumbu",
     "Phone": "Simu",
-    "Date": "Tarehe"
+    "Date": "Tarehe",
+    "Payment reversed: KES :amount": "Malipo yamerejeshwa: KES :amount",
+    "A payment to :name was reversed by a PayDesk administrator. The amount has been deducted from your balance.": "Malipo kwa :name yamerejeshwa na msimamizi wa PayDesk. Kiasi hicho kimetolewa kwenye salio lako."
 }

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\HealthController;
+use App\Modules\Audit\Http\Controllers\AuditLogController;
 use App\Modules\Auth\Http\Controllers\AuthController;
 use App\Modules\Auth\Http\Controllers\MeController;
 use App\Modules\Kyc\Http\Controllers\AdminKycController;
@@ -9,9 +10,11 @@ use App\Modules\Kyc\Http\Controllers\KycFileController;
 use App\Modules\Merchants\Http\Controllers\MerchantController;
 use App\Modules\Payments\Http\Controllers\AdminPaymentController;
 use App\Modules\Payments\Http\Controllers\DashboardController;
+use App\Modules\Payments\Http\Controllers\LedgerController;
 use App\Modules\Payments\Http\Controllers\MpesaCallbackController;
 use App\Modules\Payments\Http\Controllers\PayerController;
 use App\Modules\Payments\Http\Controllers\PaymentController;
+use App\Modules\Reconciliation\Http\Controllers\ReconciliationController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -74,6 +77,7 @@ Route::get('/kyc/documents/{document}/file', KycFileController::class)
 Route::middleware(['auth:sanctum', 'role:merchant', 'merchant.active'])->prefix('payments')->name('payments.')
     ->controller(PaymentController::class)->group(function () {
         Route::get('/', 'index')->name('index');
+        Route::get('/export', 'export')->middleware('throttle:exports')->name('export');
         Route::post('/', 'store')->middleware(['throttle:payments', 'idempotent'])->name('store');
         Route::get('/{payment}', 'show')->whereNumber('payment')->name('show');
         Route::post('/{payment}/retry', 'retry')->whereNumber('payment')->middleware(['throttle:payments', 'idempotent'])->name('retry');
@@ -83,11 +87,28 @@ Route::get('/dashboard/summary', DashboardController::class)
     ->middleware(['auth:sanctum', 'role:merchant', 'merchant.active'])
     ->name('dashboard.summary');
 
+Route::get('/ledger', LedgerController::class)
+    ->middleware(['auth:sanctum', 'role:merchant', 'merchant.active'])
+    ->name('ledger');
+
 Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin/payments')->name('admin.payments.')
     ->controller(AdminPaymentController::class)->group(function () {
         Route::get('/', 'index')->name('index');
+        Route::get('/export', 'export')->middleware('throttle:exports')->name('export');
         Route::get('/{payment}', 'show')->whereNumber('payment')->name('show');
+        Route::post('/{payment}/reverse', 'reverse')->whereNumber('payment')->name('reverse');
     });
+
+// --- Reconciliation and audit log (role:admin) ---
+Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::controller(ReconciliationController::class)->prefix('reconciliation')->name('reconciliation.')->group(function () {
+        Route::get('/runs', 'index')->name('runs.index');
+        Route::post('/runs', 'store')->middleware('throttle:10,1')->name('runs.store');
+        Route::get('/runs/{run}', 'show')->whereNumber('run')->name('runs.show');
+        Route::post('/items/{item}/resolve', 'resolve')->whereNumber('item')->name('items.resolve');
+    });
+    Route::get('/audit-logs', AuditLogController::class)->name('audit-logs');
+});
 
 // --- Payer (mobile app) ---
 Route::middleware(['auth:sanctum', 'role:payer'])->controller(PayerController::class)->group(function () {

@@ -20,4 +20,30 @@ class MpesaCallback extends Model
             'processed_at' => 'datetime',
         ];
     }
+
+    /** CallbackMetadata.Item [{Name, Value}, …] → [Name => Value] (empty unless ResultCode 0). */
+    public function metadata(): array
+    {
+        $items = $this->payload['Body']['stkCallback']['CallbackMetadata']['Item'] ?? [];
+
+        return collect(is_array($items) ? $items : [])
+            ->filter(fn ($item) => is_array($item) && isset($item['Name']))
+            ->mapWithKeys(fn ($item) => [$item['Name'] => $item['Value'] ?? null])
+            ->all();
+    }
+
+    public function receiptNumber(): ?string
+    {
+        $receipt = $this->metadata()['MpesaReceiptNumber'] ?? null;
+
+        return is_scalar($receipt) && $receipt !== '' ? (string) $receipt : null;
+    }
+
+    /** The amount M-Pesa reports, in whole KES, or null if absent. */
+    public function reportedAmount(): ?int
+    {
+        $amount = $this->metadata()['Amount'] ?? null;
+
+        return is_numeric($amount) ? (int) $amount : null;
+    }
 }
