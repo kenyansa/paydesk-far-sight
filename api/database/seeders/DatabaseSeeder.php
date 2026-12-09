@@ -10,7 +10,7 @@ use RuntimeException;
  * Demo data for local development and the live demo.
  *
  * Accounts (all share SEED_DEFAULT_PASSWORD from api/.env):
- *   admin@paydesk.test     admin
+ *   admin@paydesk.test     admin (or SEED_ADMIN_EMAIL)
  *   merchant@paydesk.test  active private merchant, payments in every state
  *   gov@paydesk.test       government merchant waiting for KYC review
  *   payer@paydesk.test     payer (mobile app), phone 254712345678

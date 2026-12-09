@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Modules\Auth\Enums\UserRole;
 use App\Modules\Merchants\Enums\MerchantStatus;
 use App\Modules\Payments\Enums\PaymentStatus;
+use Database\Seeders\UserSeeder;
 use Illuminate\Support\Facades\Storage;
 
 /* The demo seed data must be complete and internally consistent. */
@@ -18,7 +19,7 @@ beforeEach(function () {
 });
 
 it('creates one account per demo role', function () {
-    expect(User::where('email', 'admin@paydesk.test')->value('role'))->toBe(UserRole::Admin)
+    expect(User::where('email', UserSeeder::adminEmail())->value('role'))->toBe(UserRole::Admin)
         ->and(User::where('email', 'payer@paydesk.test')->value('role'))->toBe(UserRole::Payer)
         ->and(Merchant::whereRelation('user', 'email', 'merchant@paydesk.test')->value('status'))->toBe(MerchantStatus::Active)
         ->and(Merchant::whereRelation('user', 'email', 'gov@paydesk.test')->value('status'))->toBe(MerchantStatus::UnderReview);

@@ -22,7 +22,7 @@ class MerchantSeeder extends Seeder
 {
     public function run(string $password): void
     {
-        $admin = User::where('email', 'admin@paydesk.test')->firstOrFail();
+        $admin = User::where('email', UserSeeder::adminEmail())->firstOrFail();
 
         // Active private merchant: KYC approved, can collect payments.
         $private = Merchant::factory()->active()->create([

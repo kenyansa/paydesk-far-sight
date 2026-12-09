@@ -119,7 +119,7 @@ Seeded accounts (password: `SEED_DEFAULT_PASSWORD` from `api/.env`):
 
 | Email                   | Role     | State                                                   |
 | ----------------------- | -------- | ------------------------------------------------------- |
-| `admin@paydesk.test`    | admin    | KYC review, all transactions, reconciliation, audit log |
+| `admin@paydesk.test`¹   | admin    | KYC review, all transactions, reconciliation, audit log |
 | `merchant@paydesk.test` | merchant | Kamau Academy: active, with payments in every state     |
 | `gov@paydesk.test`      | merchant | County Government of Kisumu: KYC under review           |
 | `payer@paydesk.test`    | payer    | Mobile app; phone `254712345678`                        |
@@ -128,6 +128,9 @@ Every login is password and then a 6-digit code sent by email. With the default 
 in `api/.env.example`, the codes and receipts land in Mailpit. If you point the `MAIL_*` settings
 at a real SMTP server, they go out as real email, and the seeded `@paydesk.test` addresses can't
 receive them, so keep Mailpit for the demo.
+
+¹ Set `SEED_ADMIN_EMAIL` in `api/.env` to seed the admin with a real inbox instead (a Gmail
+`you+admin@gmail.com` alias works and doesn't clash with your own merchant account).
 
 ### M-Pesa without Safaricom (default for the demo)
 
