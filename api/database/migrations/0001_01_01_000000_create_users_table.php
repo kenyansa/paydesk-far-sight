@@ -8,8 +8,9 @@ use Illuminate\Support\Facades\Schema;
  * Users of every role. Spec §4 lists merchant|admin; `payer` was added for the
  * mobile app (approved decision, see CLAUDE.md).
  *
- * The API authenticates with Sanctum tokens and keeps sessions in Redis, so the
- * default password_reset_tokens and sessions tables are not created.
+ * The API authenticates with Sanctum tokens, so the default
+ * password_reset_tokens table is not created. The sessions table, for hosts
+ * without Redis, is added by 2026_12_10_120000_create_sessions_table.
  *
  * Enum values are written out here rather than read from the PHP enums, so this
  * migration keeps describing the schema it created even if an enum changes later.

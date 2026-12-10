@@ -40,7 +40,7 @@ services:
       - key: CACHE_STORE
         value: database
       - key: SESSION_DRIVER
-        value: cookie # no sessions table; only the API docs page uses a session
+        value: database
       - key: FILESYSTEM_DISK
         value: local
 
