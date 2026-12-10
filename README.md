@@ -10,6 +10,97 @@ an M-Pesa payment, a payer pays from the mobile app, and the admin reconciles it
 - **Shared:** `packages/shared` holds API types, Zod schemas, status labels and the en/sw strings
   used by both the web and the mobile app.
 
+## Try it: guide for interviewers
+
+**Live demo:** <https://YOUR-SERVICE.onrender.com> (payer app: `/pay/`)
+
+The demo runs on a free server that sleeps when idle, so the first page can take 30–60 seconds
+to load. After that it is quick. Nothing needs installing: the portal and the payer app both
+run in the browser (the payer app is built for phone screens, so it looks best on a phone).
+
+### Accounts
+
+The login page lists these shared demo accounts with their password. Click one to log in. Their
+6-digit login code is shown on screen, because their `@paydesk.test` inboxes don't exist.
+
+| Account                 | Role     | Starts as                                                      |
+| ----------------------- | -------- | -------------------------------------------------------------- |
+| `admin@paydesk.test`    | Admin    | Reviews KYC, sees every transaction, reconciliation, audit log |
+| `merchant@paydesk.test` | Merchant | Kamau Academy: approved, with payments in every state          |
+| `gov@paydesk.test`      | Merchant | County Government of Kisumu: KYC waiting for review            |
+| `payer@paydesk.test`    | Payer    | Payer app; phone `254712345678` (not a real number)            |
+
+You can also create your own accounts with your real email. Those get their codes, decisions
+and receipts by email, exactly as in production.
+
+### About M-Pesa in the demo
+
+Payments go through Safaricom's Daraja **sandbox**, for real: the STK Push prompt appears on a
+real phone and you approve it with your M-Pesa PIN. The sandbox only reaches **Safaricom
+numbers**. Without one, you can still follow every screen, but the payment ends as "Timed out"
+about two minutes after the prompt would have expired. Use small amounts such as KES 1.
+
+A payment moves through these states, and every screen updates on its own:
+
+`Initiated → Pending → Paid | Failed | Cancelled | Timed out` (and `Paid → Reversed` by an admin)
+
+### The full flow, step by step
+
+**1. Register a merchant** (portal home page, "Private business" or "Government entity").
+
+- Fill in your account (use your real email, and your Safaricom number as `2547XXXXXXXX`), then
+  the business details.
+- Enter the 6-digit code emailed to you to verify your email, then log in (password, then a new
+  emailed code).
+- **Onboarding:** upload the three required documents. A private business needs a business
+  certificate, KRA PIN certificate and national ID; a government entity needs an authorisation
+  letter, entity ID and the officer's ID. Any PDF, JPG or PNG up to 5 MB works: the checks are
+  simulated. Click **Submit for review**.
+- Your status changes to **under review** within seconds, once the automated checks have run.
+  Payments stay locked until an admin approves you.
+
+**2. Approve the merchant as the admin.**
+
+- Sign out, then log in with **Admin** from the demo list. You land on the **KYC queue**.
+- Open your business (or County Government of Kisumu). Preview each document and read the
+  automated check note, then click **Approve** on each document.
+- Click **Approve merchant**. The merchant is emailed the decision. (Reject with a reason
+  instead to see the resubmission flow.)
+
+**3. Collect a payment as the merchant** (STK Push from the portal).
+
+- Log back in as your merchant. You now land on the **Dashboard**.
+- Click **New payment**. Enter the amount, the payer's phone (your Safaricom number) and a
+  reference, then **Send payment request**.
+- Your phone shows the M-Pesa prompt. Enter your PIN. The payment turns **Paid** with its M-Pesa
+  receipt number, a receipt is emailed, and it appears in **Transactions** and the **Ledger**.
+- Try the other outcomes: cancel the prompt (**Cancelled**), enter a wrong PIN (**Failed**), or
+  ignore it (**Timed out** after about two minutes).
+
+**4. Pay as a payer** (the payer app at `/pay/`).
+
+- On the portal home page, choose **Create a payer account**. Use your real email and your
+  Safaricom number: the M-Pesa prompt always goes to the number on the payer's account.
+- Verify your email, then open `/pay/` and log in. (Logging in as a payer on the portal also
+  offers an **Open the payer app in your browser** button.)
+- **Pay:** search for the merchant (Kamau Academy, or the one you approved), enter an amount,
+  and tap **Pay**. Approve the prompt on your phone and watch the live status turn to **Payment
+  successful**.
+- **History** lists your payments; tap one for its receipt.
+- No Safaricom number? Use **Log in as Payer: Demo Payer** on the payer app's login screen to
+  see the screens. Its payments time out, since its number isn't real.
+
+**5. Check it all as the admin.**
+
+- **All transactions:** every merchant's payments, with filters, CSV export and reversal of a
+  paid payment.
+- **Reconciliation:** pick a date range and **Run reconciliation** to compare payments and the
+  ledger with the M-Pesa callbacks. Mismatches can be resolved with a note.
+- **Audit log:** every login, failed login, KYC decision, payment and reconciliation action
+  from your session.
+
+The API is documented at `/api/docs` (OpenAPI / Swagger UI).
+
 ## Architecture
 
 ```mermaid
