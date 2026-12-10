@@ -110,6 +110,13 @@
       "resent": "We sent you a new code.",
       "useDifferentAccount": "Use a different account"
     },
+    "demo": {
+      "title": "Demo accounts",
+      "subtitle": "Shared accounts for trying PayDesk. Their login code is shown on screen instead of emailed.",
+      "useAccount": "Log in as {{role}}: {{name}}",
+      "password": "Password for all of them: {{password}}",
+      "codeIs": "Demo account: your code is {{code}}. Real accounts receive their code by email."
+    },
     "verifyEmail": {
       "title": "Verify your email",
       "subtitle": "Enter the code we emailed to {{email}} to confirm your address.",

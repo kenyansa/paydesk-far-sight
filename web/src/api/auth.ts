@@ -2,6 +2,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import type {
   ChallengeResponse,
+  DemoInfo,
   Locale,
   LoginInput,
   OtpInput,
@@ -20,6 +21,16 @@ export function useMe(enabled: boolean) {
     queryFn: ({ signal }) => api<Profile>('/me', { signal }),
     enabled,
     staleTime: 60_000,
+  });
+}
+
+/** Shared demo accounts for the login page; `enabled: false` outside a demo server. */
+export function useDemoInfo() {
+  return useQuery({
+    queryKey: queryKeys.demo,
+    queryFn: ({ signal }) => api<DemoInfo>('/demo', { signal }),
+    staleTime: Infinity,
+    retry: false,
   });
 }
 

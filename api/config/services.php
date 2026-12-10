@@ -22,6 +22,12 @@ return [
         'key' => env('RESEND_API_KEY'),
     ],
 
+    // Brevo's HTTP email API (MAIL_MAILER=brevo). Used on hosts that block
+    // outbound SMTP, such as Render's free tier. See AppServiceProvider.
+    'brevo' => [
+        'key' => env('BREVO_API_KEY'),
+    ],
+
     'ses' => [
         'key' => env('AWS_ACCESS_KEY_ID'),
         'secret' => env('AWS_SECRET_ACCESS_KEY'),

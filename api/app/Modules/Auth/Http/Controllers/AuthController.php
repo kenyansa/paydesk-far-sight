@@ -141,14 +141,24 @@ class AuthController extends Controller
         ];
     }
 
-    /** What clients see of a challenge: never the numeric id or the code. */
+    /**
+     * What clients see of a challenge: never the numeric id, and the code only
+     * for a shared demo account in demo mode (demo_code; see OtpService).
+     */
     private function challengePayload(OtpChallenge $challenge): array
     {
-        return [
+        $payload = [
             'challenge_id' => $challenge->public_id,
             'purpose' => $challenge->purpose->value,
             'expires_at' => $challenge->expires_at->toIso8601String(),
         ];
+
+        $demoCode = $this->otp->demoCode($challenge);
+        if ($demoCode !== null) {
+            $payload['demo_code'] = $demoCode;
+        }
+
+        return $payload;
     }
 
     /** Wrong, expired or locked OTPs count as failed logins in the audit trail. */

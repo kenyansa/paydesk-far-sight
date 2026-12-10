@@ -64,7 +64,7 @@ paths:
       operationId: health
       responses:
         '200':
-          description: Database, cache and Redis are reachable.
+          description: The database, and Redis when the queue, cache or sessions use it, are reachable.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Health' }
@@ -73,6 +73,23 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Health' }
+
+  /demo:
+    get:
+      tags: [Auth]
+      summary: Shared demo accounts for the login page
+      description: >-
+        `{ enabled: false }` unless the server runs with `DEMO_MODE`. In demo mode it lists the
+        shared demo accounts and their password, and logging in as one of them returns the code
+        in `challenge.demo_code` instead of emailing it. Other accounts keep emailed codes.
+      security: []
+      operationId: demoAccounts
+      responses:
+        '200':
+          description: Demo mode status, and the accounts when it is on.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DemoInfo' }
 
   # ------------------------------------------------------------------ Auth
   /auth/register:
@@ -1293,7 +1310,7 @@ components:
         status: { type: string, enum: [ok, degraded] }
         checks:
           type: object
-          additionalProperties: { type: string, enum: [ok, down] }
+          additionalProperties: { type: string, enum: [up, down] }
 
     Amount:
       type: integer
@@ -1397,6 +1414,26 @@ components:
         challenge_id: { type: string, format: uuid }
         purpose: { type: string, enum: [login, email_verify] }
         expires_at: { type: string, format: date-time }
+        demo_code:
+          type: string
+          pattern: '^\d{6}$'
+          description: Only for a shared demo account while the server runs in demo mode (see GET /demo).
+    DemoInfo:
+      type: object
+      required: [enabled]
+      properties:
+        enabled: { type: boolean }
+        password: { type: string, description: Shared password of the demo accounts. Only when enabled. }
+        accounts:
+          type: array
+          description: Only when enabled.
+          items:
+            type: object
+            required: [email, role, name]
+            properties:
+              email: { type: string, format: email }
+              role: { type: string, enum: [merchant, admin, payer] }
+              name: { type: string }
     ChallengeResponse:
       type: object
       required: [challenge]

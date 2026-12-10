@@ -21,6 +21,7 @@ export const queryClient = new QueryClient({
 /** Query keys in one place, so invalidation is consistent. */
 export const queryKeys = {
   me: ['me'] as const,
+  demo: ['demo'] as const,
   merchant: ['merchant'] as const,
   dashboard: ['dashboard'] as const,
   payments: (filters?: object) => ['payments', filters ?? {}] as const,

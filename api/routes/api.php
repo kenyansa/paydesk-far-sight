@@ -3,6 +3,7 @@
 use App\Http\Controllers\HealthController;
 use App\Modules\Audit\Http\Controllers\AuditLogController;
 use App\Modules\Auth\Http\Controllers\AuthController;
+use App\Modules\Auth\Http\Controllers\DemoController;
 use App\Modules\Auth\Http\Controllers\MeController;
 use App\Modules\Kyc\Http\Controllers\AdminKycController;
 use App\Modules\Kyc\Http\Controllers\KycController;
@@ -27,6 +28,9 @@ use Illuminate\Support\Facades\Route;
 
 // Liveness/readiness for Docker and CI. No auth.
 Route::get('/health', HealthController::class)->name('health');
+
+// Shared demo accounts for the login page ({ enabled: false } unless DEMO_MODE). No auth.
+Route::get('/demo', DemoController::class)->name('demo');
 
 // --- Auth (public) ---
 Route::prefix('auth')->name('auth.')->controller(AuthController::class)->group(function () {

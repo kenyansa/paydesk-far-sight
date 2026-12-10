@@ -37,4 +37,19 @@ return [
     // Origin of the React web portal (CORS, links in emails).
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
 
+    /*
+     * Public demo (e.g. the hosted copy interviewers try). With DEMO_MODE on,
+     * the login page lists the shared demo accounts with their password, and
+     * a login code for one of those accounts is returned to the client instead
+     * of emailed (their @paydesk.test inboxes don't exist). Every other
+     * account keeps the normal emailed code. Never enable with real data.
+     */
+    'demo' => [
+        'enabled' => (bool) env('DEMO_MODE', false),
+        // Comma-separated emails of the shared accounts (the seeded ones by default).
+        'accounts' => env('DEMO_ACCOUNTS', 'admin@paydesk.test,merchant@paydesk.test,gov@paydesk.test,payer@paydesk.test'),
+        // Shown on the login page; the seeder gives these accounts this password.
+        'password' => env('SEED_DEFAULT_PASSWORD', ''),
+    ],
+
 ];

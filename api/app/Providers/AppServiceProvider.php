@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Merchant;
 use App\Models\Payment;
+use App\Modules\Auth\Services\OtpService;
 use App\Modules\Merchants\Policies\MerchantPolicy;
 use App\Modules\Payments\Mpesa\DarajaMpesaClient;
 use App\Modules\Payments\Mpesa\FakeMpesaClient;
@@ -13,8 +14,11 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Symfony\Component\Mailer\Bridge\Brevo\Transport\BrevoTransportFactory;
+use Symfony\Component\Mailer\Transport\Dsn;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,6 +31,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(MpesaClient::class, fn () => config('services.mpesa.fake')
             ? new FakeMpesaClient
             : new DarajaMpesaClient);
+
+        // One instance per request: AuthController reads a demo account's code
+        // from the same OtpService that issued it (see OtpService::demoCode).
+        $this->app->scoped(OtpService::class);
     }
 
     /**
@@ -35,6 +43,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureRateLimiting();
+
+        // MAIL_MAILER=brevo sends through Brevo's HTTPS API instead of SMTP.
+        Mail::extend('brevo', fn () => (new BrevoTransportFactory)->create(
+            new Dsn('brevo+api', 'default', (string) config('services.brevo.key')),
+        ));
 
         $proxies = (string) config('paydesk.trusted_proxies');
         if ($proxies !== '') {

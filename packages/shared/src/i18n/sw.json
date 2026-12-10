@@ -110,6 +110,13 @@
       "resent": "Tumekutumia msimbo mpya.",
       "useDifferentAccount": "Tumia akaunti nyingine"
     },
+    "demo": {
+      "title": "Akaunti za majaribio",
+      "subtitle": "Akaunti za pamoja za kujaribu PayDesk. Msimbo wao wa kuingia unaonyeshwa kwenye skrini badala ya kutumwa kwa barua pepe.",
+      "useAccount": "Ingia kama {{role}}: {{name}}",
+      "password": "Nenosiri la akaunti zote: {{password}}",
+      "codeIs": "Akaunti ya majaribio: msimbo wako ni {{code}}. Akaunti halisi hupokea msimbo kwa barua pepe."
+    },
     "verifyEmail": {
       "title": "Thibitisha barua pepe yako",
       "subtitle": "Weka msimbo tuliotuma kwa {{email}} ili kuthibitisha anwani yako.",

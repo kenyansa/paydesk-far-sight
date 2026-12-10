@@ -52,6 +52,22 @@ export interface OtpChallenge {
   challenge_id: string;
   purpose: OtpPurpose;
   expires_at: string;
+  /** Only for a shared demo account on a demo server (see DemoInfo): the code itself. */
+  demo_code?: string;
+}
+
+/** GET /demo. The extra fields are present only when a demo server has `enabled: true`. */
+export interface DemoInfo {
+  enabled: boolean;
+  /** Shared password of the demo accounts. */
+  password?: string;
+  accounts?: DemoAccount[];
+}
+
+export interface DemoAccount {
+  email: string;
+  role: UserRole;
+  name: string;
 }
 
 /** GET /me, PATCH /me/locale. `merchant` is null for admins and payers. */

@@ -8,6 +8,7 @@ use App\Modules\Auth\Enums\OtpPurpose;
 use App\Modules\Auth\Mail\OtpCodeMail;
 use App\Modules\Notifications\MailNotifier;
 use App\Support\ApiException;
+use App\Support\DemoAccounts;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
@@ -18,10 +19,22 @@ use Illuminate\Support\Facades\Hash;
  * at most 5 attempts per challenge, single use. The code itself only ever
  * leaves the server in the queued email; clients get the challenge's random
  * public_id (challenge_id).
+ *
+ * Exception: in demo mode (config paydesk.demo) the shared demo accounts have
+ * no real inbox, so their code is not emailed but kept for this request only
+ * and handed back through demoCode() for the API to return. It is never stored.
+ * Bound as a scoped singleton so the controller reads the code from the same
+ * instance that issued it.
  */
 class OtpService
 {
-    public function __construct(private readonly MailNotifier $notifier) {}
+    /** @var array<string, string> challenge public_id → plain code, demo accounts only */
+    private array $demoCodes = [];
+
+    public function __construct(
+        private readonly MailNotifier $notifier,
+        private readonly DemoAccounts $demo,
+    ) {}
 
     /**
      * Create a challenge for the user and email them the code.
@@ -43,7 +56,11 @@ class OtpService
             ]);
         });
 
-        $this->deliver($user, $purpose, $code);
+        if ($this->demo->isDemo($user)) {
+            $this->demoCodes[$challenge->public_id] = $code;
+        } else {
+            $this->deliver($user, $purpose, $code);
+        }
 
         return $challenge;
     }
@@ -119,6 +136,12 @@ class OtpService
         }
 
         return $this->issue($challenge->user, $challenge->purpose);
+    }
+
+    /** The plain code of a challenge issued in this request to a demo account, else null. */
+    public function demoCode(OtpChallenge $challenge): ?string
+    {
+        return $this->demoCodes[$challenge->public_id] ?? null;
     }
 
     /** Six digits from a CSPRNG, zero-padded ("004213" is valid). */
