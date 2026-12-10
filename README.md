@@ -208,6 +208,46 @@ Screens:
   receipt.
 - EN/SW switch in the header, saved to your account.
 
+## Deploy a public demo (Render + Neon + Brevo, free)
+
+A hosted copy interviewers can use on their own, with no card needed anywhere. One Docker
+web service runs everything: nginx serves the built portal and the API on the same origin,
+and supervisord also runs the queue worker and the scheduler
+([`docker/render/Dockerfile`](docker/render/Dockerfile), [`render.yaml`](render.yaml)).
+
+| Part                          | Service                                  | Free-tier notes                                                                            |
+| ----------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Portal, API, queue, scheduler | [Render](https://render.com) web service | Sleeps after ~15 min idle; the next visit takes 30–60 s to wake it. The disk is temporary. |
+| PostgreSQL                    | [Neon](https://neon.tech)                | No Redis: queues and cache use the database.                                               |
+| Email                         | [Brevo](https://www.brevo.com) HTTP API  | Render's free tier blocks outbound SMTP, so Gmail SMTP won't work there.                   |
+
+**Demo mode** (`DEMO_MODE=true`) is what lets interviewers try it without contacting you:
+
+- The login page lists the shared demo accounts (admin, active merchant, merchant awaiting
+  KYC, payer) with their password. Their login code is shown on screen, because their
+  `@paydesk.test` inboxes don't exist.
+- Anyone can still register with their own email and gets real emailed codes and receipts.
+  They can then approve their own merchant as the demo admin.
+- M-Pesa uses the real Daraja sandbox: the STK prompt reaches Safaricom numbers only.
+
+### Steps
+
+1. **Neon:** create a project and copy its connection string (`postgresql://…?sslmode=require`).
+2. **Brevo:** create an account, verify a sender (Senders & IPs → Senders, e.g. your Gmail),
+   and create an API key (SMTP & API → API keys).
+3. **App key:** `docker compose exec app php artisan key:generate --show`.
+4. **Render:** New → Blueprint, pick this repository; Render reads `render.yaml`. Fill in the
+   values it asks for: `APP_KEY`, `DB_URL` (Neon), `BREVO_API_KEY`, `MAIL_FROM_ADDRESS` (the
+   verified sender), `SEED_DEFAULT_PASSWORD` (public: it is shown on the login page), the four
+   `MPESA_*` secrets, and a new `MPESA_CALLBACK_SECRET` (`openssl rand -hex 32`).
+5. Deploy. On first start the container migrates, seeds the demo data into the empty database,
+   and starts. The app, callback URL and email links all use the service's `onrender.com`
+   address automatically.
+
+Each start also runs `kyc:restore-missing-files`: KYC PDFs lost with the temporary disk are
+replaced by a labelled placeholder, so the admin preview keeps working. To try the image
+locally: `docker build -f docker/render/Dockerfile -t paydesk-render .`
+
 ## Checks
 
 ```sh

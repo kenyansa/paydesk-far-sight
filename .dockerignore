@@ -1,0 +1,25 @@
+# Keep secrets, dependencies and local runtime files out of every image build
+# (the dev image and docker/render/Dockerfile both build from the repo root).
+.git
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+
+api/vendor
+api/bootstrap/cache/*.php
+api/storage/logs/*
+api/storage/app/private
+api/storage/framework/cache/data
+api/storage/framework/sessions/*
+api/storage/framework/views/*
+api/.phpunit.cache
+api/.phpunit.result.cache
+
+web/dist
+coverage
+**/*.tsbuildinfo
+
+# The mobile app is not part of the web deployment; npm only needs its manifest.
+mobile
+!mobile/package.json

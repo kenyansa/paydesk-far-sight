@@ -1,0 +1,77 @@
+# Render Blueprint: the public PayDesk demo as ONE free Docker web service
+# (portal + API + queue worker + scheduler; see docker/render/Dockerfile).
+# Postgres lives on Neon and email goes through Brevo's API: see README,
+# "Deploy a public demo". Values marked sync: false are asked for when the
+# Blueprint is created and are never stored in git.
+services:
+  - type: web
+    name: paydesk
+    runtime: docker
+    plan: free
+    dockerfilePath: ./docker/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      # --- Laravel ---
+      - key: APP_NAME
+        value: PayDesk
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: 'false'
+      - key: APP_KEY
+        sync: false # base64:… from `php artisan key:generate --show`
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: info
+      # Render's proxy sets X-Forwarded-*: needed for real client IPs (rate limits) and https URLs.
+      - key: TRUSTED_PROXIES
+        value: '*'
+
+      # --- Database (Neon) and drivers: no Redis needed ---
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false # Neon connection string, postgresql://…?sslmode=require
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: SESSION_DRIVER
+        value: cookie # no sessions table; only the API docs page uses a session
+      - key: FILESYSTEM_DISK
+        value: local
+
+      # --- Email (Brevo HTTP API; Render's free tier blocks SMTP) ---
+      - key: MAIL_MAILER
+        value: brevo
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM_ADDRESS
+        sync: false # must be a sender verified in Brevo
+      - key: MAIL_FROM_NAME
+        value: PayDesk
+
+      # --- Public demo ---
+      - key: DEMO_MODE
+        value: 'true'
+      - key: SEED_DEFAULT_PASSWORD
+        sync: false # shown on the login page for the shared demo accounts
+
+      # --- M-Pesa (Daraja sandbox). The callback URL defaults to this service's URL. ---
+      - key: MPESA_FAKE
+        value: 'false'
+      - key: MPESA_ENV
+        value: sandbox
+      - key: MPESA_SHORTCODE
+        value: '174379'
+      - key: MPESA_CONSUMER_KEY
+        sync: false
+      - key: MPESA_CONSUMER_SECRET
+        sync: false
+      - key: MPESA_PASSKEY
+        sync: false
+      - key: MPESA_CALLBACK_SECRET
+        sync: false # long random string: openssl rand -hex 32

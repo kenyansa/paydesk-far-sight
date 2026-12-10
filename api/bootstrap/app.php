@@ -19,8 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
         apiPrefix: 'api/v1',
         commands: __DIR__.'/../routes/console.php',
     )
-    // Module commands (payments:sweep, mpesa:simulate, reconciliation:run) live outside app/Console.
+    // Module commands (payments:sweep, mpesa:simulate, reconciliation:run,
+    // kyc:restore-missing-files) live outside app/Console.
     ->withCommands([
+        __DIR__.'/../app/Modules/Kyc/Console',
         __DIR__.'/../app/Modules/Payments/Console',
         __DIR__.'/../app/Modules/Reconciliation/Console',
     ])

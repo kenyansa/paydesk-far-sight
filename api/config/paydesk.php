@@ -47,7 +47,7 @@ return [
     'demo' => [
         'enabled' => (bool) env('DEMO_MODE', false),
         // Comma-separated emails of the shared accounts (the seeded ones by default).
-        'accounts' => env('DEMO_ACCOUNTS', 'admin@paydesk.test,merchant@paydesk.test,gov@paydesk.test,payer@paydesk.test'),
+        'accounts' => env('DEMO_ACCOUNTS') ?: 'admin@paydesk.test,merchant@paydesk.test,gov@paydesk.test,payer@paydesk.test',
         // Shown on the login page; the seeder gives these accounts this password.
         'password' => env('SEED_DEFAULT_PASSWORD', ''),
     ],
