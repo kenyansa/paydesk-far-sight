@@ -16,6 +16,10 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
+    // Let an ngrok tunnel to this dev server through (Vite rejects unknown
+    // Host headers). One tunnel then serves the portal, the API and the
+    // M-Pesa callback, since /api is proxied below.
+    allowedHosts: ['.ngrok-free.dev', '.ngrok-free.app'],
     proxy: {
       '/api': {
         target: process.env.API_PROXY_TARGET ?? 'http://localhost:8000',
