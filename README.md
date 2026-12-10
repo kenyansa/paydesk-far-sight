@@ -10,8 +10,6 @@ an M-Pesa payment, a payer pays from the mobile app, and the admin reconciles it
 - **Shared:** `packages/shared` holds API types, Zod schemas, status labels and the en/sw strings
   used by both the web and the mobile app.
 
-The full spec is `Instructions-PayDesk.docx`. Build phases are in `plan.md`.
-
 ## Architecture
 
 ```mermaid
