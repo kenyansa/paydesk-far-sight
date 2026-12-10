@@ -36,3 +36,6 @@ coverage/
 .DS_Store
 Thumbs.db
 *.log
+
+# Spec document: kept locally, not published.
+Instructions-PayDesk.docx
