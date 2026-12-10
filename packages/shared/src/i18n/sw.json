@@ -82,7 +82,10 @@
     "governmentBody": "Ofisi za serikali za kaunti na serikali ya kitaifa. Utahitaji barua ya idhini, kitambulisho cha taasisi na kitambulisho cha afisa.",
     "start": "Anza usajili",
     "haveAccount": "Tayari umesajiliwa?",
-    "logIn": "Ingia"
+    "logIn": "Ingia",
+    "payerTitle": "Unamlipa mfanyabiashara?",
+    "payerBody": "Fungua akaunti ya mlipaji kwa namba yako ya M-Pesa, kisha ulipe mfanyabiashara yeyote aliye hai kupitia programu ya mlipaji ya PayDesk.",
+    "payerStart": "Fungua akaunti ya mlipaji"
   },
   "auth": {
     "email": "Barua pepe",
@@ -140,7 +143,8 @@
       "kraPinHint": "Kwa mfano P051234567X",
       "entityCode": "Msimbo wa taasisi",
       "department": "Idara",
-      "officerName": "Jina kamili la afisa"
+      "officerName": "Jina kamili la afisa",
+      "payerDescription": "Akaunti ya mlipaji: ombi la M-Pesa la malipo yako hutumwa kwa namba hii ya simu."
     },
     "signedOut": "Umetoka.",
     "sessionExpired": "Muda wa kipindi chako umeisha. Tafadhali ingia tena.",

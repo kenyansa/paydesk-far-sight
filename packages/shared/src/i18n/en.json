@@ -82,7 +82,10 @@
     "governmentBody": "County and national government offices. You will need an authorisation letter, the entity ID and the officer's ID.",
     "start": "Start registration",
     "haveAccount": "Already registered?",
-    "logIn": "Log in"
+    "logIn": "Log in",
+    "payerTitle": "Paying a merchant?",
+    "payerBody": "Create a payer account with your M-Pesa number, then pay any active merchant from the PayDesk payer app.",
+    "payerStart": "Create a payer account"
   },
   "auth": {
     "email": "Email",
@@ -140,7 +143,8 @@
       "kraPinHint": "For example P051234567X",
       "entityCode": "Entity code",
       "department": "Department",
-      "officerName": "Officer's full name"
+      "officerName": "Officer's full name",
+      "payerDescription": "Payer account: the M-Pesa prompt for your payments goes to this phone number."
     },
     "signedOut": "You have been signed out.",
     "sessionExpired": "Your session has expired. Please log in again.",

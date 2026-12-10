@@ -1,10 +1,13 @@
-import { ArrowRightIcon, BuildingIcon, LandmarkIcon } from 'lucide-react';
+import { ArrowRightIcon, BuildingIcon, LandmarkIcon, SmartphoneIcon } from 'lucide-react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
-/** Landing / choose path (spec 6.2): private business or government entity, plus log in. */
+/**
+ * Landing / choose path (spec 6.2): private business or government entity,
+ * a payer account for people paying merchants, plus log in.
+ */
 export default function LandingPage() {
   const { t } = useTranslation();
 
@@ -54,6 +57,28 @@ export default function LandingPage() {
           </Card>
         ))}
       </div>
+
+      <Card className="mt-4">
+        <CardHeader className="sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+          <div className="flex items-start gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-accent text-accent-foreground">
+              <SmartphoneIcon className="size-5" aria-hidden="true" />
+            </span>
+            <div className="flex flex-col gap-1.5">
+              <CardTitle role="heading" aria-level={2}>
+                {t('landing.payerTitle')}
+              </CardTitle>
+              <CardDescription>{t('landing.payerBody')}</CardDescription>
+            </div>
+          </div>
+          <Button asChild variant="outline" className="mt-3 shrink-0 sm:mt-0">
+            <Link to="/register?type=payer">
+              {t('landing.payerStart')}
+              <ArrowRightIcon aria-hidden="true" />
+            </Link>
+          </Button>
+        </CardHeader>
+      </Card>
 
       <p className="mt-8 text-center text-sm text-muted-foreground">
         {t('landing.haveAccount')}{' '}
