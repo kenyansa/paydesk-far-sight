@@ -12,7 +12,8 @@ an M-Pesa payment, a payer pays from the mobile app, and the admin reconciles it
 
 ## Try it: guide for interviewers
 
-**Live demo:** <https://YOUR-SERVICE.onrender.com> (payer app: `/pay/`)
+**Live demo:** <https://paydesk-xum2.onrender.com> · payer app: <https://paydesk-xum2.onrender.com/pay/>
+· API docs: <https://paydesk-xum2.onrender.com/api/docs>
 
 The demo runs on a free server that sleeps when idle, so the first page can take 30–60 seconds
 to load. After that it is quick. Nothing needs installing: the portal and the payer app both
@@ -81,7 +82,8 @@ A payment moves through these states, and every screen updates on its own:
 
 - On the portal home page, choose **Create a payer account**. Use your real email and your
   Safaricom number: the M-Pesa prompt always goes to the number on the payer's account.
-- Verify your email, then open `/pay/` and log in. (Logging in as a payer on the portal also
+- Verify your email, then open the [payer app](https://paydesk-xum2.onrender.com/pay/) and log
+  in. (Logging in as a payer on the portal also
   offers an **Open the payer app in your browser** button.)
 - **Pay:** search for the merchant (Kamau Academy, or the one you approved), enter an amount,
   and tap **Pay**. Approve the prompt on your phone and watch the live status turn to **Payment
