@@ -3,14 +3,18 @@
  * password first, then the 6-digit code from the email. An account whose
  * email is not verified yet gets an `email_verify` challenge instead; the
  * code then verifies the email and the payer logs in again.
+ *
+ * On a demo server (GET /demo) it also offers the shared demo payer as a
+ * one-tap login, and fills in that account's code, which the API returns
+ * instead of emailing (challenge.demo_code).
  */
 import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { TextInputInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { loginSchema, otpSchema, type OtpChallenge } from '@paydesk/shared';
-import { useLogin, useResendOtp, useVerifyOtp } from '@/api/auth';
+import { loginSchema, otpSchema, type LoginInput, type OtpChallenge } from '@paydesk/shared';
+import { useDemoInfo, useLogin, useResendOtp, useVerifyOtp } from '@/api/auth';
 import { api } from '@/api/client';
 import { useAuth } from '@/auth/AuthProvider';
 import { Button } from '@/components/Button';
@@ -43,6 +47,10 @@ export default function LoginScreen() {
   const login = useLogin();
   const verify = useVerifyOtp();
   const resend = useResendOtp();
+  const demo = useDemoInfo();
+  const demoPayers = demo.data?.enabled
+    ? (demo.data.accounts ?? []).filter((account) => account.role === 'payer')
+    : [];
 
   // Resend countdown.
   useEffect(() => {
@@ -62,7 +70,7 @@ export default function LoginScreen() {
 
   function startChallenge(next: OtpChallenge) {
     setChallenge(next);
-    setCode('');
+    setCode(next.demo_code ?? '');
     setCooldown(RESEND_COOLDOWN);
     setTimeout(() => codeRef.current?.focus(), 100);
   }
@@ -79,13 +87,26 @@ export default function LoginScreen() {
       return setFieldErrors(errs);
     }
     setFieldErrors({});
+    await submitLogin(parsed.data);
+  }
+
+  async function submitLogin(values: LoginInput) {
     try {
-      const { challenge: next } = await login.mutateAsync(parsed.data);
+      const { challenge: next } = await login.mutateAsync(values);
       setVerifyingEmail(next.purpose === 'email_verify');
       startChallenge(next);
     } catch {
       // shown from login.error
     }
+  }
+
+  function onDemoAccount(demoEmail: string) {
+    const demoPassword = demo.data?.password ?? '';
+    setNotice(null);
+    setFieldErrors({});
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    void submitLogin({ email: demoEmail, password: demoPassword });
   }
 
   async function onCode() {
@@ -163,7 +184,9 @@ export default function LoginScreen() {
               {challenge
                 ? verifyingEmail
                   ? t('auth.verifyEmail.subtitle', { email })
-                  : t('auth.otp.sentTo', { email })
+                  : challenge.demo_code
+                    ? t('auth.demo.codeIs', { code: challenge.demo_code })
+                    : t('auth.otp.sentTo', { email })
                 : t('mobile.login.subtitle')}
             </Text>
 
@@ -203,6 +226,30 @@ export default function LoginScreen() {
                   onPress={() => void onPassword()}
                   testID="login-submit"
                 />
+                {demoPayers.length > 0 && (
+                  <View style={styles.demo}>
+                    <Text style={type.label} accessibilityRole="header">
+                      {t('auth.demo.title')}
+                    </Text>
+                    <Text style={type.small}>{t('auth.demo.subtitle')}</Text>
+                    {demoPayers.map((account) => (
+                      <Button
+                        key={account.email}
+                        variant="secondary"
+                        label={t('auth.demo.useAccount', {
+                          role: t('roles.payer'),
+                          name: account.name,
+                        })}
+                        disabled={login.isPending}
+                        onPress={() => onDemoAccount(account.email)}
+                        testID="demo-login"
+                      />
+                    ))}
+                    <Text style={type.small}>
+                      {t('auth.demo.password', { password: demo.data?.password })}
+                    </Text>
+                  </View>
+                )}
               </>
             ) : (
               <>
@@ -256,6 +303,13 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
   flex: { flex: 1 },
   content: { padding: space(5), gap: space(2), flexGrow: 1, justifyContent: 'center' },
+  demo: {
+    gap: space(2),
+    marginTop: space(2),
+    paddingTop: space(3),
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.border,
+  },
   brandRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   brand: { ...type.h1, color: colors.primaryDark },
   card: {

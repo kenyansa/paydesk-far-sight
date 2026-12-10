@@ -1,6 +1,6 @@
 # PayDesk
 
-Merchant onboarding, KYC and M-Pesa (STK Push) payments, built as a 5–7 minute live demo.
+Merchant onboarding, KYC and M-Pesa (STK Push) payments.
 A merchant registers and uploads KYC documents, an admin approves them, the merchant collects
 an M-Pesa payment, a payer pays from the mobile app, and the admin reconciles it all.
 
@@ -185,7 +185,8 @@ npx expo start
 ```
 
 Open it with Expo Go on a phone on the same Wi-Fi as your computer (scan the QR code), or press
-`a` / `i` for an Android emulator or iOS simulator. Log in as `payer@paydesk.test`.
+`a` / `i` for an Android emulator or iOS simulator. Log in as `payer@paydesk.test`. The hosted
+demo also serves this app in the browser at `/pay/` (see "Deploy a public demo").
 
 The app finds the API on its own in development: it uses the computer running `expo start`, on
 port 8000. To point it elsewhere, copy `mobile/.env.example` to `mobile/.env` and set
@@ -211,8 +212,9 @@ Screens:
 ## Deploy a public demo (Render + Neon + Brevo, free)
 
 A hosted copy interviewers can use on their own, with no card needed anywhere. One Docker
-web service runs everything: nginx serves the built portal and the API on the same origin,
-and supervisord also runs the queue worker and the scheduler
+web service runs everything: nginx serves the built portal, the payer app's browser build
+at `/pay/` and the API on the same origin, and supervisord also runs the queue worker and
+the scheduler
 ([`docker/render/Dockerfile`](docker/render/Dockerfile), [`render.yaml`](render.yaml)).
 
 | Part                          | Service                                  | Free-tier notes                                                                            |
@@ -228,6 +230,9 @@ and supervisord also runs the queue worker and the scheduler
   `@paydesk.test` inboxes don't exist.
 - Anyone can still register with their own email and gets real emailed codes and receipts.
   They can then approve their own merchant as the demo admin.
+- **The payer app runs in the browser** at `/pay/`, so nobody has to install Expo. It is the
+  same Expo app, exported for the web. It offers the demo payer as a one-tap login, and the
+  portal's "use the mobile app" page links to it.
 - M-Pesa uses the real Daraja sandbox: the STK prompt reaches Safaricom numbers only.
 
 ### Steps

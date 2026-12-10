@@ -1,5 +1,6 @@
 # One origin for everything (so no CORS): the built React portal at /, the
-# Laravel API, its docs and the M-Pesa callback under /api. ${PORT} is filled
+# payer app's browser build at /pay/, and the Laravel API, its docs and the
+# M-Pesa callback under /api. ${PORT} is filled
 # in by start.sh (Render chooses the port).
 server {
     listen ${PORT};
@@ -19,6 +20,15 @@ server {
         fastcgi_pass 127.0.0.1:9000;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
         include fastcgi_params;
+    }
+
+    # Payer app (Expo web export): real files, else its own SPA shell.
+    location = /pay {
+        return 301 /pay/;
+    }
+    location /pay/ {
+        root /var/www;
+        try_files $uri /pay/index.html;
     }
 
     # React portal: real files, else the SPA shell so client-side routes work.

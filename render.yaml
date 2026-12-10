@@ -1,8 +1,4 @@
-# Render Blueprint: the public PayDesk demo as ONE free Docker web service
-# (portal + API + queue worker + scheduler; see docker/render/Dockerfile).
-# Postgres lives on Neon and email goes through Brevo's API: see README,
-# "Deploy a public demo". Values marked sync: false are asked for when the
-# Blueprint is created and are never stored in git.
+# Postgres lives on Neon and email goes through Brevo's API:
 services:
   - type: web
     name: paydesk
@@ -21,7 +17,7 @@ services:
       - key: APP_DEBUG
         value: 'false'
       - key: APP_KEY
-        sync: false # base64:… from `php artisan key:generate --show`
+        sync: false # base64:…
       - key: LOG_CHANNEL
         value: stderr
       - key: LOG_LEVEL
@@ -30,11 +26,11 @@ services:
       - key: TRUSTED_PROXIES
         value: '*'
 
-      # --- Database (Neon) and drivers: no Redis needed ---
+      # --- Database (Neon) and drivers
       - key: DB_CONNECTION
         value: pgsql
       - key: DB_URL
-        sync: false # Neon connection string, postgresql://…?sslmode=require
+        sync: false # Neon connection string
       - key: QUEUE_CONNECTION
         value: database
       - key: CACHE_STORE

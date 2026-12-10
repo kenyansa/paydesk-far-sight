@@ -20,6 +20,8 @@ web/dist
 coverage
 **/*.tsbuildinfo
 
-# The mobile app is not part of the web deployment; npm only needs its manifest.
-mobile
-!mobile/package.json
+# The payer app's browser build is part of the image (served at /pay/).
+mobile/.expo
+mobile/dist
+mobile/ios
+mobile/android

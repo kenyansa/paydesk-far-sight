@@ -1,10 +1,12 @@
 /**
  * Typed fetch wrapper for the PayDesk API, the mobile twin of web/src/api/client.ts.
  *
- * - Base URL: EXPO_PUBLIC_API_URL, or in development the machine running the
- *   Expo dev server on port 8000 (docker compose), so Expo Go on the same
- *   Wi-Fi works with no setup.
- * - Sends the Sanctum bearer token (kept in the device keychain, see tokenStore).
+ * - Base URL: EXPO_PUBLIC_API_URL, else on web the same site's /api/v1 (the
+ *   browser build is served next to the API, see docker/render), else in
+ *   development the machine running the Expo dev server on port 8000
+ *   (docker compose), so Expo Go on the same Wi-Fi works with no setup.
+ * - Sends the Sanctum bearer token (device keychain, or browser storage on web;
+ *   see tokenStore).
  * - Every failure becomes an ApiError with the API's { message, code, errors }
  *   shape, or code `network_error` when the API could not be reached.
  * - A 401 on an authenticated request clears the token and tells the auth layer.
@@ -12,6 +14,7 @@
 import Constants from 'expo-constants';
 import { randomUUID } from 'expo-crypto';
 import * as SecureStore from 'expo-secure-store';
+import { Platform } from 'react-native';
 import type { ApiError as ApiErrorBody } from '@paydesk/shared';
 import i18n from '@/i18n';
 
@@ -19,8 +22,11 @@ import i18n from '@/i18n';
 export function resolveApiBase(
   configured: string | undefined = process.env.EXPO_PUBLIC_API_URL,
   hostUri: string | undefined = Constants.expoConfig?.hostUri,
+  platform: string = Platform.OS,
 ): string {
   if (configured?.trim()) return configured.trim().replace(/\/+$/, '');
+  // The browser build is served by the same site as the API.
+  if (platform === 'web') return '/api/v1';
   // hostUri is "192.168.1.20:8081" while running under `expo start`.
   const host = hostUri?.split(':')[0];
   return `http://${host || 'localhost'}:8000/api/v1`;
@@ -29,10 +35,30 @@ export function resolveApiBase(
 export const API_BASE = resolveApiBase();
 
 const TOKEN_KEY = 'paydesk.token';
+/** On web: its own key, so it never clashes with the web portal's token on the same site. */
+const WEB_TOKEN_KEY = 'paydesk.payer.token';
 
 /**
- * The bearer token: in memory for requests, persisted in SecureStore
- * (Keychain / Keystore) so the payer stays signed in between launches.
+ * Where the token persists: SecureStore (Keychain / Keystore) on a phone.
+ * SecureStore has no web version, so the browser build uses localStorage,
+ * the same place the web portal keeps its token.
+ */
+const persisted =
+  Platform.OS === 'web'
+    ? {
+        get: async () => globalThis.localStorage?.getItem(WEB_TOKEN_KEY) ?? null,
+        set: async (token: string) => globalThis.localStorage?.setItem(WEB_TOKEN_KEY, token),
+        remove: async () => globalThis.localStorage?.removeItem(WEB_TOKEN_KEY),
+      }
+    : {
+        get: () => SecureStore.getItemAsync(TOKEN_KEY),
+        set: (token: string) => SecureStore.setItemAsync(TOKEN_KEY, token),
+        remove: () => SecureStore.deleteItemAsync(TOKEN_KEY),
+      };
+
+/**
+ * The bearer token: in memory for requests, persisted (see above) so the
+ * payer stays signed in between launches.
  */
 let memoryToken: string | null = null;
 
@@ -40,16 +66,16 @@ export const tokenStore = {
   get: (): string | null => memoryToken,
   /** Read the saved token at start-up. */
   load: async (): Promise<string | null> => {
-    memoryToken = await SecureStore.getItemAsync(TOKEN_KEY).catch(() => null);
+    memoryToken = await persisted.get().catch(() => null);
     return memoryToken;
   },
   set: async (token: string): Promise<void> => {
     memoryToken = token;
-    await SecureStore.setItemAsync(TOKEN_KEY, token);
+    await persisted.set(token);
   },
   clear: async (): Promise<void> => {
     memoryToken = null;
-    await SecureStore.deleteItemAsync(TOKEN_KEY).catch(() => undefined);
+    await persisted.remove().catch(() => undefined);
   },
 };
 

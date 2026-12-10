@@ -146,7 +146,8 @@
     "sessionExpired": "Muda wa kipindi chako umeisha. Tafadhali ingia tena.",
     "payerOnWeb": {
       "title": "Tumia programu ya simu ya PayDesk",
-      "body": "Akaunti za walipaji hulipa wafanyabiashara kupitia programu ya simu ya PayDesk. Tovuti hii ni ya wafanyabiashara na wasimamizi."
+      "body": "Akaunti za walipaji hulipa wafanyabiashara kupitia programu ya simu ya PayDesk. Tovuti hii ni ya wafanyabiashara na wasimamizi.",
+      "openApp": "Fungua programu ya mlipaji kwenye kivinjari"
     }
   },
   "status": {

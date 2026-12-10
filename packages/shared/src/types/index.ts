@@ -56,9 +56,11 @@ export interface OtpChallenge {
   demo_code?: string;
 }
 
-/** GET /demo. The extra fields are present only when a demo server has `enabled: true`. */
+/** GET /demo. password and accounts are present only when a demo server has `enabled: true`. */
 export interface DemoInfo {
   enabled: boolean;
+  /** Where the browser build of the payer app is served (e.g. `/pay/`), or null. Always present. */
+  payer_app_url: string | null;
   /** Shared password of the demo accounts. */
   password?: string;
   accounts?: DemoAccount[];

@@ -1,6 +1,7 @@
 # One-container production image for Render (or any host that runs a single
-# Docker web service): nginx serves the built React portal and proxies /api
-# to PHP-FPM, while supervisord also runs the queue worker and the scheduler.
+# Docker web service): nginx serves the built React portal, the payer app's
+# browser build at /pay/, and proxies /api to PHP-FPM, while supervisord also
+# runs the queue worker and the scheduler.
 # Build from the repo root:  docker build -f docker/render/Dockerfile .
 
 # --- 1. Web portal (React + Vite) ---------------------------------------------
@@ -16,6 +17,20 @@ RUN npm ci --workspace web --workspace packages/shared --include-workspace-root 
 COPY packages/shared packages/shared
 COPY web web
 RUN npm run build -w web
+
+# --- 1b. Payer app, browser build (Expo web export, served at /pay/) ----------
+FROM node:24-bookworm-slim AS payer
+WORKDIR /workspace
+ENV CI=1 EXPO_NO_TELEMETRY=1
+COPY package.json package-lock.json tsconfig.base.json ./
+COPY packages/shared/package.json packages/shared/
+COPY web/package.json web/
+COPY mobile/package.json mobile/
+RUN npm ci --workspace mobile --workspace packages/shared --include-workspace-root --no-audit --no-fund
+COPY packages/shared packages/shared
+COPY mobile mobile
+# app.json sets baseUrl /pay; the app calls the same site's /api/v1 on web.
+RUN cd mobile && npx expo export --platform web --output-dir /out
 
 # --- 2. PHP dependencies ------------------------------------------------------
 FROM composer:2 AS vendor
@@ -45,13 +60,15 @@ WORKDIR /var/www/html
 COPY --chown=www-data:www-data api ./
 COPY --chown=www-data:www-data --from=vendor /app/vendor ./vendor
 COPY --from=web /workspace/web/dist /var/www/web
+COPY --from=payer /out /var/www/pay
 
 RUN chmod +x /usr/local/bin/paydesk-start \
     && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs storage/app/private \
     && php artisan package:discover --ansi \
     && chown -R www-data:www-data storage bootstrap/cache
 
-ENV PORT=10000
+# The portal links payers to the browser app (GET /demo payer_app_url).
+ENV PORT=10000 PAYER_APP_URL=/pay/
 EXPOSE 10000
 
 CMD ["paydesk-start"]

@@ -146,7 +146,8 @@
     "sessionExpired": "Your session has expired. Please log in again.",
     "payerOnWeb": {
       "title": "Use the PayDesk mobile app",
-      "body": "Payer accounts pay merchants from the PayDesk mobile app. This web portal is for merchants and administrators."
+      "body": "Payer accounts pay merchants from the PayDesk mobile app. This web portal is for merchants and administrators.",
+      "openApp": "Open the payer app in your browser"
     }
   },
   "status": {

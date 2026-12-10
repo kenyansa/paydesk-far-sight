@@ -1,7 +1,8 @@
 /** Auth endpoints used by the payer app: login → OTP → token, /me, locale, logout. */
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import type {
   ChallengeResponse,
+  DemoInfo,
   Locale,
   LoginInput,
   OtpInput,
@@ -10,6 +11,16 @@ import type {
 } from '@paydesk/shared';
 import { api, tokenStore } from './client';
 import { queryClient, queryKeys } from './queryClient';
+
+/** Shared demo accounts (GET /demo); `enabled: false` outside a demo server. */
+export function useDemoInfo() {
+  return useQuery({
+    queryKey: queryKeys.demo,
+    queryFn: () => api<DemoInfo>('/demo'),
+    staleTime: Infinity,
+    retry: false,
+  });
+}
 
 export function useLogin() {
   return useMutation({

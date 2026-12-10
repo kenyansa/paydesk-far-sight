@@ -15,6 +15,7 @@ export const queryClient = new QueryClient({
 });
 
 export const queryKeys = {
+  demo: ['demo'] as const,
   me: ['me'] as const,
   merchants: (q: string) => ['public-merchants', q] as const,
   history: ['pay-history'] as const,

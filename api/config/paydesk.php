@@ -44,6 +44,10 @@ return [
      * of emailed (their @paydesk.test inboxes don't exist). Every other
      * account keeps the normal emailed code. Never enable with real data.
      */
+    // Where the browser build of the payer app is served (e.g. /pay/ in the
+    // docker/render image), so the portal can link payers to it. Null = none.
+    'payer_app_url' => env('PAYER_APP_URL') ?: null,
+
     'demo' => [
         'enabled' => (bool) env('DEMO_MODE', false),
         // Comma-separated emails of the shared accounts (the seeded ones by default).

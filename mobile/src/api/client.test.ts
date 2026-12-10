@@ -19,6 +19,13 @@ describe('API base URL', () => {
     expect(resolveApiBase('', '')).toBe('http://localhost:8000/api/v1');
   });
 
+  it('uses the same site on web unless EXPO_PUBLIC_API_URL is set', () => {
+    expect(resolveApiBase('', undefined, 'web')).toBe('/api/v1');
+    expect(resolveApiBase('https://api.example.test/api/v1', undefined, 'web')).toBe(
+      'https://api.example.test/api/v1',
+    );
+  });
+
   it('skips empty query values', () => {
     expect(buildUrl('/public/merchants', { q: 'mama mboga', page: undefined })).toBe(
       'http://192.168.1.20:8000/api/v1/public/merchants?q=mama%20mboga',

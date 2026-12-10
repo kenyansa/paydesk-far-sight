@@ -71,14 +71,15 @@ it('returns a fresh demo code on resend', function () {
 });
 
 it('lists the existing demo accounts and password only in demo mode', function () {
-    $this->getJson('/api/v1/demo')->assertOk()->assertExactJson(['enabled' => false]);
+    $this->getJson('/api/v1/demo')->assertOk()->assertExactJson(['enabled' => false, 'payer_app_url' => null]);
 
-    config(['paydesk.demo.enabled' => true]);
+    config(['paydesk.demo.enabled' => true, 'paydesk.payer_app_url' => '/pay/']);
 
     $this->getJson('/api/v1/demo')
         ->assertOk()
         ->assertExactJson([
             'enabled' => true,
+            'payer_app_url' => '/pay/',
             'password' => 'demo-pass-1',
             'accounts' => [
                 ['email' => 'admin@paydesk.test', 'role' => UserRole::Admin->value, 'name' => 'Demo Admin'],

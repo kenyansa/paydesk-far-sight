@@ -79,7 +79,8 @@ paths:
       tags: [Auth]
       summary: Shared demo accounts for the login page
       description: >-
-        `{ enabled: false }` unless the server runs with `DEMO_MODE`. In demo mode it lists the
+        `{ enabled: false }` unless the server runs with `DEMO_MODE`. Always includes
+        `payer_app_url`, where the browser payer app is served (null if it isn't). In demo mode it lists the
         shared demo accounts and their password, and logging in as one of them returns the code
         in `challenge.demo_code` instead of emailing it. Other accounts keep emailed codes.
       security: []
@@ -1420,9 +1421,13 @@ components:
           description: Only for a shared demo account while the server runs in demo mode (see GET /demo).
     DemoInfo:
       type: object
-      required: [enabled]
+      required: [enabled, payer_app_url]
       properties:
         enabled: { type: boolean }
+        payer_app_url:
+          type: string
+          nullable: true
+          description: Where the browser build of the payer app is served (e.g. `/pay/`), or null.
         password: { type: string, description: Shared password of the demo accounts. Only when enabled. }
         accounts:
           type: array
